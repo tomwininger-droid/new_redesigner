@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סטודיו תנע | לאמנויות הגוף והתנועה</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFFCF9;
+            --charcoal: #2B2B2B;
+            --turquoise: #00B8B0;
+            --terracotta: #D4816F;
+            --forest: #3A5F4F;
+            --blush: #F4E8E3;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFFCF9 0%, #F4E8E3 50%, #A8D5BA 100%);
+            opacity: 0.3;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://static.wixstatic.com/media/f45e80_3a4c8eef877a4ca1a3f284f10fa9461c~mv2.png/v1/fill/w_980,h_256,al_c,q_85,enc_avif,quality_auto/f45e80_3a4c8eef877a4ca1a3f284f10fa9461c~mv2.png') center/cover no-repeat;
+            filter: brightness(1.1) saturate(0.9);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 252, 249, 0.4) 0%, rgba(255, 252, 249, 0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .split-text span {
+            display: inline-block;
+            opacity: 0;
+        }
+
+        .section-pin {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--turquoise);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .magnetic-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .schedule-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem !important;
+            }
+        }
+
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .parallax-layer {
+            will-change: transform;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--turquoise) 0%, var(--forest) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-container">
+        <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="font-display text-8xl md:text-[12rem] leading-none mb-8 text-center split-text" style="color: var(--charcoal);">
+                <span>ס</span><span>ט</span><span>ו</span><span>ד</span><span>י</span><span>ו</span> <span>ת</span><span>נ</span><span>ע</span>
+            </h1>
+            <p class="text-2xl md:text-4xl font-light text-center max-w-3xl opacity-0" id="hero-subtitle">
+                לאמנויות הגוף והתנועה
+            </p>
+            <div class="mt-12 opacity-0" id="hero-desc">
+                <p class="text-lg md:text-xl text-center max-w-2xl leading-relaxed">
+                    140 מ"ר של רצפת פרקט והרבה אור בליבה של שדרת האמנים, שדרת עצים ירוקה בקיבוץ עין שמר
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVITATION SECTION -->
+    <section class="section-pin bg-gradient-to-br from-[#F4E8E3] to-[#FFFCF9] py-32">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="parallax-layer">
+                <h2 class="font-display text-6xl md:text-8xl mb-12 gradient-text">
+                    מרחב לחקירה גופנית
+                </h2>
+                <p class="text-2xl md:text-3xl leading-relaxed font-light opacity-80">
+                    בסטודיו מתקיימות מגוון תכניות שנתיות, שיעורים, סדנאות ופעילויות בתחומים של ריקוד, קונטקט, אימפרוביזציה, תנועה מודעת, מחול ועוד
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW WORKSHOPS SECTION -->
+    <section class="py-32 relative overflow-hidden" style="background: var(--cream);">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <h2 class="font-display text-7xl md:text-9xl mb-20 text-center" style="color: var(--turquoise);">
+                סדנאות חדשות
+            </h2>
+            <div class="workshop-card card-hover rounded-3xl overflow-hidden shadow-2xl bg-white">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="h-[400px] md:h-auto">
+                        <img src="https://static.wixstatic.com/media/f45e80_e799beda350e48ea8f4b8fd675c4d6b3~mv2.png/v1/fill/w_980,h_558,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/f45e80_e799beda350e48ea8f4b8fd675c4d6b3~mv2.png" alt="נטו אימפרוביזציה" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-12 flex flex-col justify-center" style="background: var(--blush);">
+                        <h3 class="font-display text-5xl mb-6" style="color: var(--charcoal);">נטו אימפרוביזציה</h3>
+                        <p class="text-xl mb-8 leading-relaxed opacity-80">
+                            סדנת העמקה בתחום האימפרוביזציה והתנועה החופשית
+                        </p>
+                        <a href="https://www.studiotena.org/neto-contact" class="magnetic-btn inline-block px-12 py-5 rounded-full border-2 text-xl font-medium text-center" style="border-color: var(--turquoise); color: var(--turquoise);">
+                            <span>מידע נוסף</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEEKLY SCHEDULE SECTION -->
+    <section class="py-32 relative" style="background: linear-gradient(to bottom, var(--cream) 0%, var(--forest) 100%);">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <h2 class="font-display text-7xl md:text-9xl mb-20 text-center text-white">
+                לוז שבועי
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- Sunday -->
+                <div class="schedule-card rounded-3xl p-8 opacity-0 schedule-item">
+                    <h3 class="font-display text-4xl mb-6" style="color: var(--turquoise);">יום ראשון</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">19:00-22:30</p>
+                            <h4 class="text-2xl font-bold mb-3">שיטת playful אימפרוביזציה</h4>
+                            <p class="mb-3">בהנחיית מיכל מזר</p>
+                            <p class="text-sm" style="color: var(--turquoise);">054-5774452</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">16:30-18:15</p>
+                            <h4 class="text-2xl font-bold mb-3">קונטקידס</h4>
+                            <p class="mb-3">בהנחיית שירי לוקש</p>
+                            <p class="text-sm opacity-60 mb-2">סדרות של 5 מפגשים (2 קבוצות גיל)</p>
+                            <p class="text-sm" style="color: var(--turquoise);">0545811715</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">9:30-12:30</p>
+                            <h4 class="text-2xl font-bold mb-3">הפואטיקה של הגוף</h4>
+                            <p class="mb-3">סדרת מפגשי תנועה בשפת הPLAY</p>
+                            <p class="mb-3">בהנחיית אילנית תדמור</p>
+                            <p class="text-sm" style="color: var(--turquoise);">052-5882684</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monday -->
+                <div class="schedule-card rounded-3xl p-8 opacity-0 schedule-item">
+                    <h3 class="font-display text-4xl mb-6" style="color: var(--turquoise);">יום שני</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">19:00-21:30</p>
+                            <h4 class="text-2xl font-bold mb-3">קונטקתנע סדרות</h4>
+                            <p class="mb-3">שיעורי העמקה בקונטקט - מנוסים</p>
+                            <p class="mb-3">עם סמדר ריצ'קה</p>
+                            <p class="text-sm" style="color: var(--turquoise);">058-5810800</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg col-span-2">
+                            <p class="text-sm opacity-60 mb-2">09:30-15:30</p>
+                            <h4 class="text-2xl font-bold mb-3">הגוף המודע והנגלה</h4>
+                            <p class="mb-3">חקירה גופנית ואימפרוביזציה בתנועה ככלי להתפתחות וביטוי</p>
+                            <p class="mb-3">עם נעם כרמלי ומיכאל שחרור</p>
+                            <p class="text-sm opacity-60 mb-2 mt-4">16:00-19:00</p>
+                            <h4 class="text-xl font-bold mb-2">התהוות</h4>
+                            <p class="text-sm">מסע העמקה באלתור גופני - תכנית שנתית למנוסים באימפרוביזציה</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tuesday -->
+                <div class="schedule-card rounded-3xl p-8 opacity-0 schedule-item">
+                    <h3 class="font-display text-4xl mb-6" style="color: var(--turquoise);">יום שלישי</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">17:30-20:00</p>
+                            <h4 class="text-2xl font-bold mb-3">Deep contact</h4>
+                            <p class="mb-3">תכנית שנתית למנוסים</p>
+                            <p class="text-sm opacity-60 mb-2 mt-4">20:10-22:40</p>
+                            <h4 class="text-xl font-bold mb-2">קורס יסודות Deep contact</h4>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">14:30-17:00</p>
+                            <h4 class="text-2xl font-bold mb-3">קונטרה</h4>
+                            <p class="mb-3">מחול | עבודת רצפה | פלדנקרייז</p>
+                            <p class="mb-3">בהנחיית מיקה</p>
+                            <p class="text-sm" style="color: var(--turquoise);">054-7284556</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">9:00-14:00</p>
+                            <h4 class="text-2xl font-bold mb-3">פשטות</h4>
+                            <p class="mb-3">קורס הכשרת מטפלים דו שנתי</p>
+                            <p class="mb-3">פסיכותרפיה מבוססת נשימה והתמקדות F.O.B.P</p>
+                            <p class="text-sm">בהנחיית יניב קקון וחן עין הבר</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wednesday -->
+                <div class="schedule-card rounded-3xl p-8 opacity-0 schedule-item">
+                    <h3 class="font-display text-4xl mb-6" style="color: var(--turquoise);">יום רביעי</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">18:00-20:00</p>
+                            <h4 class="text-2xl font-bold mb-3">קונטקתנע סדרות</h4>
+                            <p class="mb-3">שיעורי העמקה בקונטקט - יסודות</p>
+                            <p class="mb-3">עם ליאונה לביא</p>
+                            <p class="text-sm" style="color: var(--turquoise);">058-5810800</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">9:30-15:30</p>
+                            <h4 class="text-2xl font-bold mb-3">מקום שקט</h4>
+                            <p class="mb-3">קורס הכשרה למורים ליוגה ומטפלים</p>
+                            <p class="mb-3">בהנחיית מיכל ירקוני</p>
+                            <p class="text-sm" style="color: var(--turquoise);">052-3791653</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thursday -->
+                <div class="schedule-card rounded-3xl p-8 opacity-0 schedule-item">
+                    <h3 class="font-display text-4xl mb-6" style="color: var(--turquoise);">יום חמישי</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">19:30-20:30</p>
+                            <h4 class="text-2xl font-bold mb-3">קונטקתנע</h4>
+                            <p class="mb-3">שיעור קונטקט עם מורים מתחלפים</p>
+                            <p class="text-sm opacity-60 mb-2 mt-4">20:30-22:30</p>
+                            <h4 class="text-xl font-bold mb-2">תנע ג'אם - ג'אם פתוח</h4>
+                            <p class="text-sm" style="color: var(--turquoise);">058-5810800</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg">
+                            <p class="text-sm opacity-60 mb-2">10:00-13:00</p>
+                            <h4 class="text-2xl font-bold mb-3">מקום לנשום</h4>
+                            <p class="mb-3">קבוצות תהליכיות</p>
+                            <p class="mb-3">נשימה מעגלית, תנועה, שיח, כתיבה</p>
+                            <p class="mb-3">בהנחיית ליאונה לביא ותמנע דגן</p>
+                            <p class="text-sm" style="color: var(--turquoise);">058-5810800</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-32 relative overflow-hidden" style="background: var(--cream);">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <h2 class="font-display text-7xl md:text-9xl mb-20 text-center gradient-text">
+                אנשים מספרים עלינו
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-3xl p-8 opacity-0 testimonial-item">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#00B8B0] to-[#3A5F4F] mb-4"></div>
+                        <h4 class="font-display text-3xl mb-2">מיכל</h4>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        הסטודיו נותן תחושת ביתיות, אולם הכניסה, שעוצב כבקתת עץ, מכניס אתכם לתוך סטודיו ענק ומואר, חלל המאפשר חקר עצמי ומרחב נהדר לתנועה ולמידה. האווירה נוחה מאוד, ובמיקום של הסטודיו יש אנשים רוחניים וטובי לב, כל אלו מושכים קהל מסביר פנים וחם.
+                    </p>
+                </div>
+
+                <div class="testimonial-card rounded-3xl p-8 opacity-0 testimonial-item">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#D4816F] to-[#00B8B0] mb-4"></div>
+                        <h4 class="font-display text-3xl mb-2">שני</h4>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        המקום הכי מרתק ואינטימי לרקוד בו... רצפת הפרקט הנעימה, והווילונות שמוגפים ולמתן תחושת פרטיות ונינוחות. פשוט מושלם.
+                    </p>
+                </div>
+
+                <div class="testimonial-card rounded-3xl p-8 opacity-0 testimonial-item">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#3A5F4F] to-[#D4816F] mb-4"></div>
+                        <h4 class="font-display text-3xl mb-2">עיליי</h4>
+                    </div>
+                    <p class="text-lg leading-relaxed">
+                        מקום מדהים, מואר, מלא ירק מסביב, הכל בעדך, רצפת מחול הכי טובה בארץ. אנשים מיוחדים - התנועה בהם והם בתנועה, נקודת מפגש והעמקה בכל תחום המחול האלטרנטיבית ולקונטקט אימפרוביזציה במיוחד. הקיבוץ מעניין ונעים לשהות בו - השכנים כל אחד מעורר השראה בתחומו. ספיישל ספיישל.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="py-32 relative" style="background: linear-gradient(to bottom, var(--cream) 0%, var(--blush) 100%);">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="font-display text-6xl md:text-8xl mb-8 gradient-text">
+                הצטרפות לרשימת התפוצה
+            </h2>
+            <p class="text-2xl mb-12 opacity-80">
+                השארו מעודכנים בכל מה שקורה בסטודיו...
+            </p>
+            <form class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto">
+                <input type="email" placeholder="הכניסו את האימייל שלכם" class="flex-1 px-8 py-5 rounded-full text-xl border-2 focus:outline-none focus:border-[#00B8B0] transition-colors" style="border-color: var(--charcoal);">
+                <button type="submit" class="magnetic-btn px-12 py-5 rounded-full text-xl font-medium text-white" style="background: var(--turquoise);">
+                    <span>הרשמה</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20" style="background: var(--charcoal); color: var(--cream);">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="grid md:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <h3 class="font-display text-5xl mb-6">סטודיו תנע</h3>
+                    <p class="text-xl leading-relaxed opacity-80">
+                        לאמנויות הגוף והתנועה
+                    </p>
+                    <p class="text-lg leading-relaxed opacity-60 mt-4">
+                        140 מ"ר של רצפת פרקט והרבה אור בליבה של שדרת האמנים, שדרת עצים ירוקה בקיבוץ עין שמר
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-6">יצירת קשר</h4>
+                    <div class="space-y-3">
+                        <p class="text-xl">טלפון: 058-58-10-800</p>
+                        <p class="text-xl">אימייל: studio.tena@gmail.com</p>
+                    </div>
+                    <p class="text-lg opacity-60 mt-6">
+                        ניתן לשכור את הסטודיו בסופי שבוע לפעילויות שונות
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center opacity-60">
+                <p>© 2024 סטודיו תנע. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Ken Burns effect on hero image
+        gsap.to('.hero-image', {
+            scale: 1.2,
+            duration: 20,
+            ease: 'none',
+            repeat: -1,
+            yoyo: true
+        });
+
+        // Split text animation for hero title
+        const splitTextChars = document.querySelectorAll('.split-text span');
+        gsap.fromTo(splitTextChars, 
+            { opacity: 0, y: 100, rotationX: -90 },
+            { 
+                opacity: 1, 
+                y: 0, 
+                rotationX: 0,
+                duration: 1,
+                stagger: 0.05,
+                ease: 'back.out(1.7)',
+                delay: 0.5
+            }
+        );
+
+        // Hero subtitle and description fade in
+        gsap.to('#hero-subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 1.5,
+            ease: 'power3.out'
+        });
+
+        gsap.to('#hero-desc', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 2,
+            ease: 'power3.out'
+        });
+
+        // Hero shrink on scroll
+        gsap.to('.hero-container', {
+            scale: 0.9,
+            opacity: 0.5,
+            scrollTrigger: {
+                trigger: '.hero-container',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+
+        // Parallax layers
+        gsap.utils.toArray('.parallax-layer').forEach(layer => {
+            gsap.to(layer, {
+                y: -100,
+                scrollTrigger: {
+                    trigger: layer,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        });
+
+        // Workshop card entrance
+        gsap.from('.workshop-card', {
+            scale: 0.8,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.workshop-card',
+                start: 'top 80%',
+                end: 'top 50%',
+                scrub: 1
+            }
+        });
+
+        // Schedule items stagger
+        gsap.utils.toArray('.schedule-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.2
+            });
+        });
+
+        // Testimonial items entrance
+        gsap.utils.toArray('.testimonial-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.15
+            });
+        });
+
+        // Magnetic button effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: 'elastic.out(1, 0.3)'
+                });
+            });
+        });
+
+        // Section pinning for immersive scroll
+        ScrollTrigger.create({
+            trigger: '.section-pin',
+            start: 'top top',
+            end: 'bottom center',
+            pin: true,
+            pinSpacing: false
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סטודיו תנע - מקום לנשימה, תנועה וגילוי</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: #FFFCF2;
+            color: #2B2B2B;
+            overflow-x: hidden;
+        }
+
+        .display-font {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-weight: 900;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFFCF2 0%, #F5EFE0 100%);
+            z-index: 0;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,252,242,0.1) 0%, rgba(255,252,242,0.9) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 10rem);
+            line-height: 0.95;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            font-weight: 300;
+            text-align: center;
+            max-width: 800px;
+            opacity: 0;
+            line-height: 1.6;
+        }
+
+        .magnetic-btn {
+            position: relative;
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: #2B2B2B;
+            color: #FFFCF2;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #4A6741;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .magnetic-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin-bottom: 4rem;
+            line-height: 1;
+        }
+
+        .program-card {
+            background: #FFF;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border: 1px solid #E8E8E8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .day-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #4A6741;
+        }
+
+        .program-time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .program-name {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-instructor {
+            font-size: 1.25rem;
+            color: #6B6B6B;
+            margin-bottom: 1rem;
+        }
+
+        .program-contact {
+            font-size: 1.1rem;
+            color: #4A6741;
+        }
+
+        .testimonial-card {
+            background: #2B2B2B;
+            color: #FFFCF2;
+            padding: 4rem;
+            margin-bottom: 4rem;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+
+        .testimonial-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4A6741;
+        }
+
+        .workshop-hero {
+            position: relative;
+            height: 80vh;
+            margin: 4rem 0;
+            overflow: hidden;
+        }
+
+        .workshop-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .workshop-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 4rem;
+            background: linear-gradient(180deg, rgba(43,43,43,0) 0%, rgba(43,43,43,0.95) 100%);
+            color: #FFFCF2;
+        }
+
+        .workshop-title {
+            font-size: clamp(3rem, 6vw, 6rem);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .footer {
+            background: #2B2B2B;
+            color: #FFFCF2;
+            padding: 6rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: clamp(3rem, 6vw, 6rem);
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .email-signup {
+            max-width: 600px;
+            margin: 3rem auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            border: 2px solid #FFFCF2;
+            background: transparent;
+            color: #FFFCF2;
+            font-family: 'Assistant', sans-serif;
+        }
+
+        .email-input::placeholder {
+            color: #FFFCF2;
+            opacity: 0.6;
+        }
+
+        .parallax-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 4rem 1rem;
+            }
+            
+            .program-card,
+            .testimonial-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-container">
+        <div class="hero-bg"></div>
+        <img src="https://static.wixstatic.com/media/f45e80_3a4c8eef877a4ca1a3f284f10fa9461c~mv2.png/v1/fill/w_980,h_256,al_c,q_85,enc_avif,quality_auto/f45e80_3a4c8eef877a4ca1a3f284f10fa9461c~mv2.png" alt="Studio Tena" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title display-font">
+                <span>סטודיו</span><br>
+                <span>תנע</span>
+            </h1>
+            <p class="hero-subtitle">
+                140 מ"ר של רצפת פרקט והרבה אור בליבה של שדרת האמנים
+            </p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title display-font">מקום<br>לנשימה</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-xl leading-relaxed">
+                <div>
+                    <p class="mb-6">בסטודיו מתקיימות מגוון תכניות שנתיות, שיעורים, סדנאות ופעילויות</p>
+                    <p class="mb-6">בתחומים של ריקוד, קונטקט, אימפרוביזציה, תנועה מודעת, מחול ועוד</p>
+                </div>
+                <div>
+                    <p class="mb-6">הסטודיו ממוקם בשדרת עצים ירוקה בקיבוץ עין שמר</p>
+                    <p class="mb-6">וכן ניתן לשכור את הסטודיו בסופי שבוע לפעילויות שונות</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Feature -->
+    <div class="workshop-hero">
+        <img src="https://static.wixstatic.com/media/f45e80_e799beda350e48ea8f4b8fd675c4d6b3~mv2.png/v1/fill/w_980,h_558,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/f45e80_e799beda350e48ea8f4b8fd675c4d6b3~mv2.png" alt="Neto Workshop" class="workshop-image">
+        <div class="workshop-overlay">
+            <h3 class="workshop-title display-font">נטו<br>אימפרוביזציה</h3>
+            <button class="magnetic-btn mt-6">
+                <span>מידע נוסף</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Weekly Schedule -->
+    <section class="section bg-white" id="schedule">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title display-font text-center mb-20">לוז<br>שבועי</h2>
+
+            <!-- Sunday -->
+            <div class="program-card">
+                <h3 class="day-title">יום ראשון</h3>
+                
+                <div class="mb-8">
+                    <p class="program-time">19:00-22:30</p>
+                    <h4 class="program-name">שיטת playful אימפרוביזציה</h4>
+                    <p class="program-instructor">בהנחיית מיכל מזר</p>
+                    <p class="program-contact">לפרטים והרשמה - 054-5774452</p>
+                </div>
+
+                <div class="mb-8">
+                    <p class="program-time">16:30-18:15</p>
+                    <h4 class="program-name">קונטקידס</h4>
+                    <p class="program-instructor">בהנחיית שירי לוקש</p>
+                    <p class="program-contact">סדרות של 5 מפגשים (2 קבוצות גיל)<br>לפרטים - 0545811715</p>
+                </div>
+
+                <div>
+                    <p class="program-time">9:30-12:30</p>
+                    <h4 class="program-name">׳הפואטיקה של הגוף׳</h4>
+                    <p class="program-instructor">סדרת מפגשי תנועה בשפת הPLAY<br>בהנחיית אילנית תדמור</p>
+                    <p class="program-contact">לפרטים - 052-5882684</p>
+                </div>
+            </div>
+
+            <!-- Monday -->
+            <div class="program-card">
+                <h3 class="day-title">יום שני</h3>
+                
+                <div class="mb-8">
+                    <p class="program-time">19:00-21:30</p>
+                    <h4 class="program-name">קונטקתנע סדרות</h4>
+                    <p class="program-instructor">שיעורי העמקה בקונטקט<br>מנוסים - עם סמדר ריצ'קה</p>
+                    <p class="program-contact">לפרטים והרשמה - 058-5810800</p>
+                </div>
+
+                <div class="mb-8">
+                    <p class="program-time">09:30-15:30</p>
+                    <h4 class="program-name">הגוף המודע והנגלה</h4>
+                    <p class="program-instructor">חקירה גופנית ואימפרוביזציה בתנועה ככלי להתפתחות וביטוי<br>עם נעם כרמלי ומיכאל שחרור</p>
+                </div>
+
+                <div>
+                    <p class="program-time">16:00-19:00</p>
+                    <h4 class="program-name">התהוות</h4>
+                    <p class="program-instructor">מסע העמקה באלתור גופני<br>תכנית שנתית למנוסים באימפרוביזציה</p>
+                    <p class="program-contact">לפרטים והרשמה</p>
+                </div>
+            </div>
+
+            <!-- Tuesday -->
+            <div class="program-card">
+                <h3 class="day-title">יום שלישי</h3>
+                
+                <div class="mb-8">
+                    <p class="program-time">17:30-20:00</p>
+                    <h4 class="program-name">Deep contact</h4>
+                    <p class="program-instructor">תכנית שנתית למנוסים</p>
+                    <p class="program-contact">לפרטים והרשמה</p>
+                </div>
+
+                <div class="mb-8">
+                    <p class="program-time">20:10-22:40</p>
+                    <h4 class="program-name">קורס יסודות Deep contact</h4>
+                    <p class="program-contact">לפרטים והרשמה</p>
+                </div>
+
+                <div class="mb-8">
+                    <p class="program-time">14:30-17:00</p>
+                    <h4 class="program-name">קונטרה</h4>
+                    <p class="program-instructor">מחול | עבודת רצפה | פלדנקרייז<br>בהנחיית מיקה</p>
+                    <p class="program-contact">לפרטים - 054-7284556</p>
+                </div>
+
+                <div>
+                    <p class="program-time">9:00-14:00</p>
+                    <h4 class="program-name">"פשטות"</h4>
+                    <p class="program-instructor">קורס הכשרת מטפלים דו שנתי<br>פסיכותרפיה מבוססת נשימה והתמקדות F.O.B.P<br>בהנחיית יניב קקון וחן עין הבר</p>
+                    <p class="program-contact">לפרטים והרשמה</p>
+                </div>
+            </div>
+
+            <!-- Wednesday -->
+            <div class="program-card">
+                <h3 class="day-title">יום רביעי</h3>
+                
+                <div class="mb-8">
+                    <p class="program-time">18:00-20:00</p>
+                    <h4 class="program-name">קונטקתנע סדרות</h4>
+                    <p class="program-instructor">שיעורי העמקה בקונטקט<br>יסודות - עם ליאונה לביא</p>
+                    <p class="program-contact">לפרטים והרשמה - 058-5810800</p>
+                </div>
+
+                <div>
+                    <p class="program-time">9:30-15:30</p>
+                    <h4 class="program-name">מקום שקט</h4>
+                    <p class="program-instructor">קורס הכשרה למורים ליוגה ומטפלים<br>בהנחיית מיכל ירקוני</p>
+                    <p class="program-contact">לפרטים - 052-3791653</p>
+                </div>
+            </div>
+
+            <!-- Thursday -->
+            <div class="program-card">
+                <h3 class="day-title">יום חמישי</h3>
+                
+                <div class="mb-8">
+                    <p class="program-time">19:30-20:30</p>
+                    <h4 class="program-name">קונטקתנע</h4>
+                    <p class="program-instructor">שיעור קונטקט עם מורים מתחלפים</p>
+                </div>
+
+                <div class="mb-8">
+                    <p class="program-time">20:30-22:30</p>
+                    <h4 class="program-name">תנע ג'אם - ג'אם פתוח</h4>
+                    <p class="program-contact">לפרטים והרשמה - 058-5810800</p>
+                </div>
+
+                <div>
+                    <p class="program-time">10:00-13:00</p>
+                    <h4 class="program-name">מקום לנשום</h4>
+                    <p class="program-instructor">קבוצות תהליכיות<br>נשימה מעגלית, תנועה, שיח, כתיבה<br>בהנחיית ליאונה לביא ותמנע דגן</p>
+                    <p class="program-contact">לפרטים והרשמה - 058-5810800</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title display-font text-center mb-20">אנשים<br>מספרים<br>עלינו</h2>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">הסטודיו נותן תחושת ביתיות, אולם הכניסה, שעוצב כבקתת עץ, מכניס אתכם לתוך סטודיו ענק ומואר, חלל המאפשר חקר עצמי ומרחב נהדר לתנועה ולמידה. האווירה נוחה מאוד, ובמיקום של הסטודיו יש אנשים רוחניים וטובי לב, כל אלו מושכים קהל מסביר פנים וחם.</p>
+                <p class="testimonial-author">— מיכל</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">המקום הכי מרתק ואינטימי לרקוד בו... רצפת הפרקט הנעימה, והווילונות שמוגפים ולמתן תחושת פרטיות ונינוחות. פשוט מושלם.</p>
+                <p class="testimonial-author">— שני</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">מקום מדהים, מואר, מלא ירק מסביב, הכל בעדך, רצפת מחול הכי טובה בארץ. אנשים מיוחדים - התנועה בהם והם בתנועה, נקודת מפגש והעמקה בכל תחום המחול האלטרנטיבית ולקונטקט אימפרוביזציה במיוחד. הקיבוץ מעניין ונעים לשהות בו - השכנים כל אחד מעורר השראה בתחומו. ספיישל ספיישל.</p>
+                <p class="testimonial-author">— עיליי</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="footer">
+        <h2 class="footer-title display-font">הצטרפו<br>לתנועה</h2>
+        <p class="footer-contact">058-58-10-800</p>
+        <p class="footer-contact">studio.tena@gmail.com</p>
+        
+        <div class="email-signup">
+            <input type="email" class="email-input" placeholder="הכניסו אימייל לתפוצה">
+            <button class="magnetic-btn">
+                <span>הרשמה</span>
+            </button>
+        </div>
+
+        <div class="mt-12 text-sm opacity-60">
+            <p>סטודיו תנע לאמנויות הגוף והתנועה</p>
+            <p class="mt-2">קיבוץ עין שמר</p>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Ken Burns Effect
+        gsap.to('.hero-image', {
+            scale: 1.2,
+            duration: 20,
+            ease: 'none',
+            repeat: -1,
+            yoyo: true
+        });
+
+        // Hero Title Split Text Animation
+        const titleSpans = document.querySelectorAll('.hero-title span');
+        gsap.to(titleSpans, {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: 'power3.out',
+            delay: 0.5
+        });
+
+        // Hero Subtitle Fade In
+        gsap.to('.hero-subtitle', {
+            opacity: 1,
+            duration: 1.5,
+            delay: 1.5,
+            ease: 'power2.out'
+        });
+
+        // Hero Section Shrink on Scroll
+        gsap.to('.hero-container', {
+            scrollTrigger: {
+                trigger: '.hero-container',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            },
+            scale: 0.8,
+            opacity: 0.5
+        });
+
+        // Section Titles Scale In
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    start: 'top 80%',
+                    end: 'top 30%',
+                    scrub: 1
+                },
+                scale: 0.5,
+                opacity: 0
+            });
+        });
+
+        // Program Cards Stagger
+        gsap.utils.toArray('.program-card').forEach((card, i) => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    end: 'top 50%',
+                    scrub: 1
+                },
+                opacity: 1,
+                y: 0,
+                rotation: i % 2 === 0 ? -2 : 2
+            });
+        });
+
+        // Testimonial Cards Scale
+        gsap.utils.toArray('.testimonial-card').forEach(card => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    end: 'top 40%',
+                    scrub: 1
+                },
+                scale: 1,
+                opacity: 1
+            });
+        });
+
+        // Workshop Hero Parallax
+        gsap.to('.workshop-image', {
+            scrollTrigger: {
+                trigger: '.workshop-hero',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+            },
+            y: -100
+        });
+
+        // Workshop Overlay Fade
+        gsap.from('.workshop-overlay', {
+            scrollTrigger: {
+                trigger: '.workshop-hero',
+                start: 'top 60%',
+                end: 'top 30%',
+                scrub: 1
+            },
+            y: 100,
+            opacity: 0
+        });
+
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: 'elastic.out(1, 0.3)'
+                });
+            });
+        });
+
+        // Smooth Scroll
+        gsap.to('body', {
+            scrollTrigger: {
+                trigger: 'body',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 1
+            }
+        });
+
+        // About Section Text Reveal
+        gsap.utils.toArray('#about p').forEach((p, i) => {
+            gsap.from(p, {
+                scrollTrigger: {
+                    trigger: p,
+                    start: 'top 85%',
+                    end: 'top 60%',
+                    scrub: 1
+                },
+                x: i % 2 === 0 ? -100 : 100,
+                opacity: 0
+            });
+        });
+
+        // Footer Pin
+        ScrollTrigger.create({
+            trigger: '.footer',
+            start: 'top bottom',
+            end: 'bottom bottom',
+            onEnter: () => {
+                gsap.from('.footer-title', {
+                    scale: 0.5,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            }
+        });
+    </script>
+</body>
+</html>

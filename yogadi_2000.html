@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YogAdi - מסע של חיבור עמוק</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --deep-charcoal: #2B2B2B;
+            --warm-off-white: #F8F6F3;
+            --soft-stone: #E8E4DF;
+            --terracotta: #C8755A;
+            --deep-burnt: #A45240;
+            --muted-sage: #9CA892;
+            --deep-forest: #5A6B54;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        
+        .headline-serif {
+            font-family: 'Heebo', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+        }
+        
+        .headline-sans {
+            font-family: 'Heebo', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0;
+            line-height: 1.3;
+        }
+        
+        .body-text {
+            font-family: 'Assistant', sans-serif;
+            font-weight: 400;
+            font-size: 1.125rem;
+            line-height: 1.7;
+            max-width: 680px;
+        }
+        
+        .label-mono {
+            font-family: 'Assistant', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.4;
+        }
+        
+        .section-padding {
+            padding: 140px 0;
+        }
+        
+        .container-wide {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .container-wide {
+                padding: 0 24px;
+            }
+            .section-padding {
+                padding: 80px 0;
+            }
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(43, 43, 43, 0.3) 0%, rgba(43, 43, 43, 0.6) 100%);
+        }
+        
+        .grain-texture::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .btn-primary {
+            background: var(--terracotta);
+            color: var(--warm-off-white);
+            padding: 20px 48px;
+            font-family: 'Heebo', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 117, 90, 0.3);
+            background: var(--deep-burnt);
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--warm-off-white);
+            opacity: 0.8;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(180deg, transparent 0%, var(--warm-off-white) 100%);
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+        }
+        
+        .parallax-img {
+            will-change: transform;
+        }
+        
+        .breath-sphere {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid var(--warm-off-white);
+            position: relative;
+            animation: breathe 10s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            40% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+        
+        .nav-glass {
+            background: rgba(248, 246, 243, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(43, 43, 43, 0.05);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(43, 43, 43, 0.1);
+        }
+        
+        .schedule-card {
+            background: white;
+            border: 1px solid var(--soft-stone);
+            transition: all 0.3s ease;
+        }
+        
+        .schedule-card:hover {
+            border-color: var(--terracotta);
+            box-shadow: 0 8px 32px rgba(200, 117, 90, 0.15);
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+        
+        .level-1 { background: #E8F5E9; color: #2E7D32; }
+        .level-2 { background: #FFF3E0; color: #E65100; }
+        .level-3 { background: #FCE4EC; color: #C2185B; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 nav-glass" id="navbar">
+        <div class="container-wide py-6 flex justify-between items-center">
+            <div class="text-2xl font-bold headline-sans text-[var(--deep-charcoal)]">YogAdi</div>
+            <div class="hidden md:flex gap-12 items-center">
+                <a href="#about" class="text-[var(--deep-charcoal)] hover:text-[var(--terracotta)] transition-colors font-medium">אודות</a>
+                <a href="#classes" class="text-[var(--deep-charcoal)] hover:text-[var(--terracotta)] transition-colors font-medium">שיעורים</a>
+                <a href="#team" class="text-[var(--deep-charcoal)] hover:text-[var(--terracotta)] transition-colors font-medium">הצוות</a>
+                <a href="#schedule" class="text-[var(--deep-charcoal)] hover:text-[var(--terracotta)] transition-colors font-medium">מערכת</a>
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    לשיחת היכרות
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with AI-Generated Image -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden grain-texture" id="hero">
+        <div class="absolute inset-0 z-0 parallax-img">
+            <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-PKUUEY2P82PhXOp05rZXeSV2/user-hks5jqiWHnquiwWw9ncMf5Hb/img-NgIxpZfK9XvMnqo29LLUmR88.png?st=2025-01-12T15%3A56%3A38Z&se=2025-01-12T17%3A56%3A38Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=d505667d-d6c1-4a0a-bac7-5c84a87759f8&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-01-11T22%3A32%3A18Z&ske=2025-01-12T22%3A32%3A18Z&sks=b&skv=2024-08-04&sig=YgYZFk54F9e87D3OXdg3jyQYVAFDRFHSUGOa6f7hxDo%3D" 
+                 alt="YogAdi Hero" 
+                 class="w-full h-full object-cover"
+                 id="heroImg">
+        </div>
+        <div class="absolute inset-0 hero-overlay z-1"></div>
+        
+        <div class="relative z-10 container-wide text-center text-white">
+            <div class="breath-sphere mx-auto mb-12" id="breathSphere"></div>
+            <div class="label-mono mb-6 text-white/80" id="heroLabel">הצטרפו למסע של שינוי אמיתי</div>
+            <h1 class="headline-serif text-7xl md:text-9xl mb-8 text-white" id="heroHeadline">
+                להרגיש טוב<br>בגוף
+            </h1>
+            <p class="body-text text-2xl text-white/90 mx-auto mb-12 max-w-3xl" id="heroSubhead">
+                אם את מרגישה מתוחה, כאובה או מנותקת מהגוף – את לא לבד.<br>
+                ואם אתה מרגיש כך – גם אתה במקום הנכון.
+            </p>
+            <div class="flex gap-6 justify-center flex-wrap" id="heroCtas">
+                <button class="btn-primary text-xl px-16 py-6" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    התחילו כאן - שיחת ייעוץ חינם
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span class="label-mono text-xs">גללו למטה</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Problem Awareness Section -->
+    <section class="section-padding bg-white grain-texture relative overflow-hidden" id="problem">
+        <div class="container-wide">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="headline-serif text-6xl md:text-8xl mb-16 text-center reveal">
+                    האם זה נשמע<br>לך מוכר?
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 mb-20">
+                    <div class="reveal" style="transition-delay: 0.1s">
+                        <div class="bg-[var(--soft-stone)] p-12 rounded-none h-full">
+                            <div class="text-[var(--terracotta)] text-5xl mb-4">◆</div>
+                            <h3 class="headline-sans text-2xl mb-4">כבר הרבה זמן</h3>
+                            <p class="body-text text-lg">
+                                יכול להיות שכבר הרבה זמן את מרגישה שזה הזמן לעשות משהו בשביל עצמך – או שאתה מרגיש שזה הזמן לעצור ולדאוג לעצמך – אבל קשה להתחייב, או לא ברור מה באמת יתאים.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal" style="transition-delay: 0.2s">
+                        <div class="bg-[var(--soft-stone)] p-12 rounded-none h-full">
+                            <div class="text-[var(--terracotta)] text-5xl mb-4">◆</div>
+                            <h3 class="headline-sans text-2xl mb-4">ניסיתם בעבר</h3>
+                            <p class="body-text text-lg">
+                                אולי ניסיתם בעבר ולא מצאתם את המורה או הסגנון שמתאים לגוף שלכם.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal" style="transition-delay: 0.3s">
+                        <div class="bg-[var(--soft-stone)] p-12 rounded-none h-full">
+                            <div class="text-[var(--terracotta)] text-5xl mb-4">◆</div>
+                            <h3 class="headline-sans text-2xl mb-4">חזרה להתחלה</h3>
+                            <p class="body-text text-lg">
+                                אולי חזרתם להתחלה אחרי פציעה, לידה או תקופה עמוסה.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal" style="transition-delay: 0.4s">
+                        <div class="bg-[var(--soft-stone)] p-12 rounded-none h-full">
+                            <div class="text-[var(--terracotta)] text-5xl mb-4">◆</div>
+                            <h3 class="headline-sans text-2xl mb-4">משהו חסר</h3>
+                            <p class="body-text text-lg">
+                                ואולי אתם כבר מתרגלים – אבל מרגיש לכם שמשהו חסר: העמקה, חיבור, ליווי אישי.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center reveal">
+                    <p class="headline-sans text-4xl mb-8 text-[var(--terracotta)]">בדיוק בשביל זה אני כאן.</p>
+                    <button class="btn-primary text-lg" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                        לשיחת הכרות וייעוץ אישי
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Vision Section -->
+    <section class="section-padding relative overflow-hidden" id="vision">
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.wixstatic.com/media/839d13_ca23c7e4db2d4824a4c06baac5981cd1~mv2.jpg/v1/fill/w_1905,h_993,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/839d13_ca23c7e4db2d4824a4c06baac5981cd1~mv2.jpg" 
+                 alt="Practice" 
+                 class="w-full h-full object-cover parallax-img opacity-20">
+        </div>
+        
+        <div class="container-wide relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="label-mono mb-8 text-[var(--terracotta)] reveal">הדרך שלך ליוגה</div>
+                <h2 class="headline-serif text-7xl md:text-9xl mb-12 reveal">
+                    מתחילה כאן
+                </h2>
+                <p class="body-text text-2xl mx-auto mb-16 reveal">
+                    במרחב הבוטיק שלי, יוגה היא הרבה יותר מסתם תנוחות על מזרן. זהו מסע אישי של חיבור בין גוף, נשימה ותודעה. אני מזמינה אותך למרחב תומך, לתרגול יוגה דינאמית, שמפתח משמעת עצמית רכה, הקשבה פנימה, ועבודה הדרגתית ומעמיקה.
+                </p>
+                <p class="body-text text-2xl mx-auto text-[var(--deep-forest)] reveal">
+                    אצלי, תזכו לתשומת לב אמיתית, הוראה מדויקת ותחושת ביטחון ואינטימיות שקשה למצוא במקומות אחרים.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get Section -->
+    <section class="section-padding bg-white" id="benefits">
+        <div class="container-wide">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-24 text-center reveal">
+                מה תקבלו<br>בסטודיו שלי?
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-16">
+                <div class="reveal card-hover" style="transition-delay: 0.1s">
+                    <div class="mb-8">
+                        <img src="https://static.wixstatic.com/media/839d13_0b76d9cdb35b43b487e15dd1e214b8e6~mv2.jpg/v1/crop/x_0,y_248,w_3000,h_3505/fill/w_273,h_319,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/image%20(7).jpg" 
+                             alt="Professional Guidance" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <h3 class="headline-sans text-3xl mb-6">הדרכה מקצועית ומעמיקה</h3>
+                    <p class="body-text">
+                        שיעורים המשלבים תרגול פיזי (בכל הרמות), נשימה והפניית הריכוז פנימה, תוך הקפדה על דיוק בתנוחות והתקדמות הדרגתית ובטוחה.
+                    </p>
+                </div>
+                
+                <div class="reveal card-hover" style="transition-delay: 0.2s">
+                    <div class="mb-8">
+                        <img src="https://static.wixstatic.com/media/839d13_af9a5246cf014defab0d7898657bf745f000.jpg/v1/fill/w_294,h_368,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/839d13_af9a5246cf014defab0d7898657bf745f000.jpg" 
+                             alt="Intimate Space" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <h3 class="headline-sans text-3xl mb-6">מרחב אינטימי ותומך</h3>
+                    <p class="body-text">
+                        סטודיו קטן ומזמין עם קבוצות קטנות, שמאפשר יחס אישי ותשומת לב מלאה לכל מתרגל ומתרגלת.
+                    </p>
+                </div>
+                
+                <div class="reveal card-hover" style="transition-delay: 0.3s">
+                    <div class="mb-8 bg-[var(--soft-stone)] h-80 flex items-center justify-center">
+                        <div class="text-8xl text-[var(--terracotta)]">◆</div>
+                    </div>
+                    <h3 class="headline-sans text-3xl mb-6">חיבור לחיים שמחוץ למזרן</h3>
+                    <p class="body-text">
+                        התרגול אצלי לא נשאר רק בסטודיו. תלמדו כלים ועקרונות שתוכלו ליישם ביומיום – לחיזוק היציבות, הרוגע והחיוניות.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Adi Section -->
+    <section class="section-padding bg-[var(--deep-charcoal)] text-white relative overflow-hidden" id="about">
+        <div class="container-wide">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <img src="https://static.wixstatic.com/media/839d13_4c01fb25f38547a08df01276615e1cd0~mv2.jpg/v1/fill/w_600,h_800,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/839d13_4c01fb25f38547a08df01276615e1cd0~mv2.jpg" 
+                         alt="Adi Lerner" 
+                         class="w-full h-auto">
+                </div>
+                
+                <div class="reveal">
+                    <div class="label-mono mb-6 text-[var(--terracotta)]">המורה שלכם</div>
+                    <h2 class="headline-serif text-6xl md:text-8xl mb-12">עדי לרנר</h2>
+                    <p class="body-text text-xl mb-8 text-white/90">
+                        התחלתי לתרגל יוגה מתוך חיפוש למשמעות ולתנועה מודעת שתאתגר אותי. מה שהתחיל כאתגר פיזי – הפך במהרה לדרך חיים, והוביל אותי להיכרות עמוקה עם עצמי ועם חוכמת החיים.
+                    </p>
+                    <p class="body-text text-xl mb-12 text-white/90">
+                        אני מביאה לסטודיו את הידע, הניסיון והתשוקה שלי לתרגול עמוק ומדויק, תוך יצירת מרחב שמאפשר צמיחה אישית לכל מתרגל.
+                    </p>
+                    <div class="border-t border-white/20 pt-8">
+                        <p class="label-mono text-sm text-white/70">
+                            מורה ליוגה מוסמכת ומייסדת סטודיו YogAdi משנת 2008
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding bg-white" id="team">
+        <div class="container-wide">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-24 text-center reveal">הצוות שלנו</h2>
+            
+            <div class="grid md:grid-cols-2 gap-20">
+                <div class="reveal">
+                    <div class="mb-8">
+                        <img src="https://static.wixstatic.com/media/839d13_4ecebdc3f25349d8a816fa21482efae0~mv2.jpeg/v1/crop/x_440,y_0,w_1168,h_1367/fill/w_600,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-07-20%20at%2021_18_48.jpeg" 
+                             alt="Yonatan Shatz" 
+                             class="w-full h-auto">
+                    </div>
+                    <h3 class="headline-sans text-4xl mb-4">יונתן שץ</h3>
+                    <p class="label-mono mb-6 text-[var(--terracotta)]">מורה ליוגה, בוגר בית הספר למאמנים במכון וינגייט</p>
+                    <p class="body-text mb-6">
+                        המפגש הראשון שלי עם תרגול היוגה היה בתקופת הצבא, אחרי תקופה ארוכה שניסיתי להתאושש מפציעה. חיפשתי פעילות גופנית שתאפשר לי לחזור לכושר מבלי לגרום להחמרת הפציעה, וכך הגעתי לשיעור היוגה הראשון שלי.
+                    </p>
+                    <p class="body-text text-[var(--deep-forest)]">
+                        אני מאמין שתרגול יוגה מתאים לכולם ויכול להשתלב בכל שלב בחיים ובכל מצב גופני ונפשי. מתוך המקום הזה אני שואף ליצור לתלמידים שלי אווירה נעימה ומקבלת.
+                    </p>
+                </div>
+                
+                <div class="reveal">
+                    <div class="mb-8">
+                        <img src="https://static.wixstatic.com/media/839d13_851e8fd3c4e94e7dab9ae193ebb5ddf6~mv2.jpeg/v1/crop/x_440,y_0,w_1167,h_1366/fill/w_600,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-08-04%20at%2020_58_41%20(1).jpeg" 
+                             alt="Chen Sarem" 
+                             class="w-full h-auto">
+                    </div>
+                    <h3 class="headline-sans text-4xl mb-4">חן שרם</h3>
+                    <p class="label-mono mb-6 text-[var(--terracotta)]">מלמדת האתה - ראג׳ה יוגה וויניאסה</p>
+                    <p class="body-text mb-6">
+                        היוגה עבורי היא דרך להתפתחות רוחנית, דרך להכרות פנימית מעמיקה ואינסופית. התרגול שומר אותי סקרנית וחיונית.
+                    </p>
+                    <p class="body-text text-[var(--deep-forest)]">
+                        אני אוהבת בלימוד את המפגש עם האנשים, עם דפוסי תנועה ומחשבה ואת היצירה של מרחב שנוגע באיסוף תשומת הלב.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who Is This For Section -->
+    <section class="section-padding bg-[var(--soft-stone)]" id="audience">
+        <div class="container-wide">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-24 text-center reveal">
+                למי מתאימים<br>השיעורים בסטודיו?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                <div class="bg-white p-12 reveal card-hover">
+                    <div class="text-6xl mb-6 text-[var(--terracotta)]">01</div>
+                    <h3 class="headline-sans text-3xl mb-6">לאנשים שמתמודדים עם אתגרים גופניים</h3>
+                    <p class="body-text">
+                        אם אתם חווים כאבים, פציעות או מגבלות פיזיות – אשמח לכוון אתכם במהלך השיעור (בכל רמה) בהתאם לצורך, כך שהתרגול יתחשב במצבכם ויתמוך בתהליך של שיפור הדרגתי.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-12 reveal card-hover">
+                    <div class="text-6xl mb-6 text-[var(--terracotta)]">02</div>
+                    <h3 class="headline-sans text-3xl mb-6">למתרגלים ומתרגלות מנוסים/ות שמחפשים העמקה</h3>
+                    <p class="body-text">
+                        אם אתם כבר מתרגלים יוגה ורוצים להעמיק את הידע ואת היכולות שלכם – תפגשו כאן אתגרים חדשים, דיוק והבנה עמוקה יותר של תנוחות והיבטים נוספים של היוגה (ברמות 2-3).
+                    </p>
+                </div>
+                
+                <div class="bg-white p-12 reveal card-hover">
+                    <div class="text-6xl mb-6 text-[var(--terracotta)]">03</div>
+                    <h3 class="headline-sans text-3xl mb-6">למתחילים ולמתחילות</h3>
+                    <p class="body-text">
+                        גם אם מעולם לא התנסיתם ביוגה – המרחב הבטוח והמקצועי בסטודיו יעזור לכם לבנות בסיס איתן ובטוח לתרגול (רמה 1).
+                    </p>
+                </div>
+                
+                <div class="bg-white p-12 reveal card-hover">
+                    <div class="text-6xl mb-6 text-[var(--terracotta)]">04</div>
+                    <h3 class="headline-sans text-3xl mb-6">לאנשים עסוקים שזקוקים לאיזון בחיים</h3>
+                    <p class="body-text">
+                        אם אתם מרגישים שהיומיום שואב אתכם – השיעורים בסטודיו יהפכו לזמן איכות לעצמכם, שיחזיר לכם אנרגיה, רוגע ויציבות (בכל הרמות).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section-padding bg-white" id="schedule">
+        <div class="container-wide">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-12 text-center reveal">מערכת השעות</h2>
+            <p class="text-center body-text text-xl mb-24 reveal">
+                המספר מציין את רמת השיעור בין 1 (מתחילים) ל-3 (מתקדמים)
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                <!-- Sunday -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">ראשון</h3>
+                        <span class="level-badge level-2">רמה 2-3</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">18:00-19:30</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Monday Morning -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שני</h3>
+                        <span class="level-badge level-1">רמה 1-2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">8:30-10:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה רכה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Monday Evening -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שני</h3>
+                        <span class="level-badge level-3">רמה 2-3</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">18:30-20:00</p>
+                        <p class="body-text text-lg font-semibold">אשטנגה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Tuesday Morning -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שלישי</h3>
+                        <span class="level-badge level-2">רמה 2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">8:30-10:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Tuesday Evening 1 -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שלישי</h3>
+                        <span class="level-badge level-1">רמה 1</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">18:00-19:15</p>
+                        <p class="body-text text-lg font-semibold">האתה ויניאסה</p>
+                        <p class="text-sm text-gray-600">חן</p>
+                    </div>
+                </div>
+                
+                <!-- Tuesday Evening 2 -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שלישי</h3>
+                        <span class="level-badge level-2">רמה 2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">19:30-21:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">חן</p>
+                    </div>
+                </div>
+                
+                <!-- Wednesday Morning -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">רביעי</h3>
+                        <span class="level-badge level-1">רמה 1-2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">8:30-10:00</p>
+                        <p class="body-text text-lg font-semibold">אשטנגה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Wednesday Evening -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">רביעי</h3>
+                        <span class="level-badge level-3">רמה 2-3</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">18:30-20:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Thursday Morning -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">חמישי</h3>
+                        <span class="level-badge level-1">רמה 1-2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">8:30-10:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה רכה</p>
+                        <p class="text-sm text-gray-600">עדי</p>
+                    </div>
+                </div>
+                
+                <!-- Thursday Evening -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">חמישי</h3>
+                        <span class="level-badge level-3">רמה 2-3</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">19:30-21:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">יונתן</p>
+                    </div>
+                </div>
+                
+                <!-- Friday Morning 1 -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שישי</h3>
+                        <span class="level-badge level-2">רמה 2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">8:30-10:00</p>
+                        <p class="body-text text-lg font-semibold">אשטנגה</p>
+                        <p class="text-sm text-gray-600">אדוה</p>
+                    </div>
+                </div>
+                
+                <!-- Friday Morning 2 -->
+                <div class="schedule-card p-8 reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="headline-sans text-3xl">שישי</h3>
+                        <span class="level-badge level-2">רמה 2</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-4xl font-bold text-[var(--terracotta)] mb-2">10:30-12:00</p>
+                        <p class="body-text text-lg font-semibold">ויניאסה</p>
+                        <p class="text-sm text-gray-600">יונתן</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-[var(--soft-stone)]" id="faq">
+        <div class="container-wide max-w-5xl mx-auto">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-24 text-center reveal">שאלות תשובות</h2>
+            
+            <div class="space-y-8">
+                <details class="bg-white p-8 reveal" open>
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">האם צריך ניסיון קודם כדי להצטרף לשיעורים?</summary>
+                    <p class="body-text pr-6">
+                        ממש לא. השיעורים מתאימים גם למי שמעולם לא תרגל יוגה, וגם למי שכבר מתרגל/ת ורוצה להעמיק (רמות 1-3).
+                    </p>
+                </details>
+                
+                <details class="bg-white p-8 reveal">
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">מה צריך להביא לשיעור?</summary>
+                    <p class="body-text pr-6">
+                        בסטודיו יש מזרנים וציוד מלא (רצועות, בלוקים, כריות). אפשר כמובן להביא מזרן אישי למי שמעדיף. בקיץ מומלץ להביא מגבת קטנה.
+                    </p>
+                </details>
+                
+                <details class="bg-white p-8 reveal">
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">אני סובל/ת מבעיה רפואית, האם אוכל להשתתף?</summary>
+                    <p class="body-text pr-6">
+                        בדרך כלל כן, אך חשוב ליידע אותי מראש לגבי כל מגבלה או פציעה, כדי שאוכל להכווין אתכם במהלך השיעור (בכל רמה) בהתאם לצורך.
+                    </p>
+                </details>
+                
+                <details class="bg-white p-8 reveal">
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">האם צריך להתחייב לתקופה?</summary>
+                    <p class="body-text pr-6">
+                        לא. המנוי חודשי בלבד – וניתן לעצור בכל שלב בהודעה מראש.
+                    </p>
+                </details>
+                
+                <details class="bg-white p-8 reveal">
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">מה קורה אם צריך לבטל שיעור?</summary>
+                    <p class="body-text pr-6">
+                        ביטול אפשרי עד 12 שעות לפני שיעור בוקר, או עד 6 שעות לפני שיעור ערב – ואז תוכלו להירשם לשיעור חלופי. ביטול מאוחר יותר ייחשב כשיעור שבוצע.
+                    </p>
+                </details>
+                
+                <details class="bg-white p-8 reveal">
+                    <summary class="headline-sans text-2xl cursor-pointer mb-4">האם השיעורים מתאימים גם לגברים?</summary>
+                    <p class="body-text pr-6">
+                        בהחלט. השיעורים פתוחים ומותאמים לכולם – נשים וגברים כאחד.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section class="section-padding bg-white relative overflow-hidden" id="transformation">
+        <div class="container-wide">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <div class="label-mono mb-8 text-[var(--terracotta)]">השינוי שמחכה לכם</div>
+                    <h2 class="headline-serif text-6xl md:text-8xl mb-12">תזכו במתנה לחיים</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תיצרו חיבור עמוק יותר לגוף ולנשימה</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תפתחו גמישות, כוח ויציבות – בגוף ובנפש</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תלמדו להתמודד טוב יותר עם מתחים יומיומיים</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תשפרו את איכות השינה והאנרגיה היומית</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תפתחו משמעת עצמית רכה ומאפשרת</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="text-3xl text-[var(--terracotta)]">🌀</span>
+                            <p class="body-text text-lg">תהפכו את התרגול לחלק בלתי נפרד מהחיים</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <img src="https://static.wixstatic.com/media/839d13_7f4a3fe048da45bf8677c1b44bc36ec0~mv2.jpeg/v1/crop/x_0,y_176,w_1000,h_1148/fill/w_600,h_690,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-08-05%20at%2018_26_44.jpeg" 
+                         alt="Transformation" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding bg-[var(--deep-charcoal)] text-white" id="contact">
+        <div class="container-wide max-w-4xl mx-auto text-center">
+            <div class="label-mono mb-8 text-[var(--terracotta)] reveal">הצעד הראשון שלכם</div>
+            <h2 class="headline-serif text-6xl md:text-9xl mb-12 reveal">
+                שיחת היכרות וייעוץ אישי
+            </h2>
+            <p class="body-text text-2xl mx-auto mb-16 text-white/90 reveal">
+                יוגה היא מסע - והמסע הזה מתחיל בצעד קטן. הצעד הראשון שלכם יכול להיות שיחת היכרות אישית או שיעור ראשון בסטודיו. אני מזמינה אתכם לקחת את הצעד הזה איתי, וביחד נגלה את הדרך המדויקת עבורכם.
+            </p>
+            
+            <form class="space-y-8 max-w-2xl mx-auto reveal" id="contactForm">
+                <div>
+                    <input type="text" 
+                           placeholder="שם מלא*" 
+                           class="w-full p-6 bg-white/10 border border-white/20 text-white placeholder-white/50 text-lg focus:outline-none focus:border-[var(--terracotta)] transition-colors"
+                           required>
+                </div>
+                <div>
+                    <input type="email" 
+                           placeholder="אימייל*" 
+                           class="w-full p-6 bg-white/10 border border-white/20 text-white placeholder-white/50 text-lg focus:outline-none focus:border-[var(--terracotta)] transition-colors"
+                           required>
+                </div>
+                <div>
+                    <input type="tel" 
+                           placeholder="טלפון*" 
+                           class="w-full p-6 bg-white/10 border border-white/20 text-white placeholder-white/50 text-lg focus:outline-none focus:border-[var(--terracotta)] transition-colors"
+                           required>
+                </div>
+                <div>
+                    <textarea placeholder="ספרו לי קצת על עצמכם (אופציונלי)" 
+                              rows="4"
+                              class="w-full p-6 bg-white/10 border border-white/20 text-white placeholder-white/50 text-lg focus:outline-none focus:border-[var(--terracotta)] transition-colors resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-primary text-xl w-full md:w-auto px-20 py-6">
+                    לשיחת הכרות וייעוץ אישי
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="section-padding bg-white">
+        <div class="container-wide max-w-5xl mx-auto text-center">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-12 reveal">הצטרפו לקהילת YogAdi</h2>
+            <p class="body-text text-xl mb-16 reveal">
+                תהנו מתכנים בלעדיים, עדכונים על סדנאות מיוחדות, טיפים לתרגול ביתי, ותמיכה מקהילה תומכת של מתרגלים.
+            </p>
+            <div class="flex gap-8 justify-center reveal">
+                <a href="https://www.instagram.com/adi.yoga.lerner/" target="_blank" class="hover:opacity-70 transition-opacity">
+                    <img src="https://static.wixstatic.com/media/40898a93cfff4578b1779073137eb1b4.png/v1/fill/w_55,h_55,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40898a93cfff4578b1779073137eb1b4.png" 
+                         alt="Instagram" 
+                         class="w-16 h-16">
+                </a>
+                <a href="https://www.facebook.com/yogadi100" target="_blank" class="hover:opacity-70 transition-opacity">
+                    <img src="https://static.wixstatic.com/media/aebe5b6fd55f471a936c72ff2c8289d7.png/v1/fill/w_55,h_55,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/aebe5b6fd55f471a936c72ff2c8289d7.png" 
+                         alt="Facebook" 
+                         class="w-16 h-16">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section-padding bg-[var(--terracotta)] text-white relative overflow-hidden">
+        <div class="container-wide max-w-4xl mx-auto text-center">
+            <h2 class="headline-serif text-6xl md:text-8xl mb-12 reveal">
+                יוגה היא מסע
+            </h2>
+            <p class="body-text text-2xl mb-16 text-white/90 reveal">
+                והמסע הזה מתחיל בצעד אחד קטן. הצעד הראשון שלכם יכול להיות שיחת היכרות אישית או שיעור ראשון בסטודיו. אני מזמינה אתכם לקחת את הצעד הזה איתי, וביחד נגלה את הדרך המדויקת עבורכם.
+            </p>
+            <button class="bg-white text-[var(--terracotta)] px-16 py-6 text-xl font-bold hover:bg-[var(--soft-stone)] transition-all reveal" 
+                    onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                לשיעורים
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--deep-charcoal)] text-white py-16">
+        <div class="container-wide">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="headline-sans text-3xl mb-4">YogAdi</h3>
+                    <p class="text-white/70">סטודיו בוטיק ליוגה<br>חיפה, ישראל</p>
+                </div>
+                <div>
+                    <h4 class="label-mono mb-4">קישורים מהירים</h4>
+                    <div class="space-y-2">
+                        <a href="#about" class="block text-white/70 hover:text-[var(--terracotta)] transition-colors">אודות</a>
+                        <a href="#classes" class="block text-white/70 hover:text-[var(--terracotta)] transition-colors">שיעורים</a>
+                        <a href="#schedule" class="block text-white/70 hover:text-[var(--terracotta)] transition-colors">מערכת</a>
+                        <a href="#contact" class="block text-white/70 hover:text-[var(--terracotta)] transition-colors">צור קשר</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="label-mono mb-4">עקבו אחרינו</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/adi.yoga.lerner/" target="_blank" class="text-white/70 hover:text-[var(--terracotta)] transition-colors">Instagram</a>
+                        <a href="https://www.facebook.com/yogadi100" target="_blank" class="text-white/70 hover:text-[var(--terracotta)] transition-colors">Facebook</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/10 text-center text-white/50 text-sm">
+                <p>© 2025 YogAdi. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Ken Burns Effect
+        gsap.to('#heroImg', {
+            scale: 1.2,
+            duration: 20,
+            ease: 'none',
+            repeat: -1,
+            yoyo: true
+        });
+
+        // Breath Sphere Animation (handled by CSS)
+
+        // Hero Elements Stagger
+        gsap.from(['#breathSphere', '#heroLabel', '#heroHeadline', '#heroSubhead', '#heroCtas'], {
+            opacity: 0,
+            y: 80,
+            stagger: 0.15,
+            duration: 1.2,
+            ease: 'power3.out',
+            delay: 0.5
+        });
+
+        // Parallax Background Images
+        gsap.utils.toArray('.parallax-img').forEach(img => {
+            gsap.to(img, {
+                yPercent: 40,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        });
+
+        // Reveal Animations
+        gsap.utils.toArray('.reveal').forEach(element => {
+            gsap.from(element, {
+                opacity: 0,
+                y: 60,
+                scale: 0.95,
+                duration: 1,
+                ease: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 85%',
+                    end: 'top 60%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Navbar Hide/Show on Scroll
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 100) {
+                navbar.style.transform = 'translateY(0)';
+            } else if (currentScroll > lastScroll) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ripple effect
+            const btn = this.querySelector('.btn-primary');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Show success message (in production, send data to server)
+            alert('תודה! נחזור אליכם בהקדם.');
+            this.reset();
+        });
+
+        // Schedule Cards Hover Effect
+        const scheduleCards = document.querySelectorAll('.schedule-card');
+        scheduleCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                gsap.to(this, {
+                    y: -8,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this, {
+                    y: 0,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Add transition to navbar
+        navbar.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    </script>
+</body>
+</html>

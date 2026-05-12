@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוגה לאיה חיפה | המרכז לויג'נאנה יוגה</title>
+    <meta name="description" content="מרכז יוגה לאיה בחיפה - אימון ויג'נאנה יוגה, שאדו יוגה וויניאסה יוגה. שיעורים לכל הרמות במרכז הכרמל.">
+    
+    <!-- Fonts: IBM Plex Sans Hebrew + Assistant -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100;200;300;400;500;600;700&family=Assistant:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --warm-wood: #D4A574;
+            --terra-cotta: #C87356;
+            --deep-earth: #3A3226;
+            --soft-cream: #F5F1E8;
+            --misty-blue: #B8C5D6;
+            --sage: #A8B4A0;
+            --terracotta-red: #C1554A;
+            --warm-gold: #E8B86D;
+        }
+        
+        body {
+            font-family: 'Assistant', 'IBM Plex Sans Hebrew', sans-serif;
+            background: var(--soft-cream);
+            color: var(--deep-earth);
+            overflow-x: hidden;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        
+        .headline-font {
+            font-family: 'IBM Plex Sans Hebrew', sans-serif;
+            font-weight: 100;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+        }
+        
+        .body-font {
+            font-family: 'Assistant', sans-serif;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        /* Grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(58,50,38,0.3) 0%, rgba(58,50,38,0.5) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            max-width: 1400px;
+        }
+        
+        .hero-headline {
+            font-size: clamp(48px, 10vw, 160px);
+            margin-bottom: 32px;
+            opacity: 0;
+        }
+        
+        .hero-subhead {
+            font-size: clamp(20px, 3vw, 48px);
+            margin-bottom: 64px;
+            opacity: 0;
+            font-weight: 200;
+        }
+        
+        .hero-quote {
+            font-size: clamp(16px, 2vw, 28px);
+            max-width: 900px;
+            margin: 0 auto 64px;
+            opacity: 0;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--terracotta-red);
+            color: white;
+            padding: 24px 64px;
+            font-size: 20px;
+            font-weight: 500;
+            border-radius: 0;
+            text-decoration: none;
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--warm-gold);
+            transition: left 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            z-index: -1;
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 80px;
+            background: white;
+            margin: 0 auto;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+        
+        /* Section styling */
+        .section {
+            padding: 160px 5%;
+            position: relative;
+        }
+        
+        .section-headline {
+            font-size: clamp(36px, 6vw, 96px);
+            margin-bottom: 48px;
+        }
+        
+        .section-body {
+            font-size: clamp(18px, 2vw, 22px);
+            max-width: 800px;
+            line-height: 1.8;
+        }
+        
+        /* Grid layouts */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .split-section {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+        
+        /* Image styling */
+        .featured-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(0.2);
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .featured-image:hover {
+            filter: grayscale(0);
+            transform: scale(1.02);
+        }
+        
+        /* Philosophy section */
+        .philosophy-section {
+            background: var(--deep-earth);
+            color: var(--soft-cream);
+            text-align: center;
+            padding: 240px 5%;
+        }
+        
+        .philosophy-headline {
+            font-size: clamp(32px, 5vw, 72px);
+            margin-bottom: 80px;
+        }
+        
+        /* Timeline/Cards */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+            margin-top: 80px;
+        }
+        
+        .tool-card {
+            background: rgba(245, 241, 232, 0.05);
+            padding: 48px 32px;
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border: 1px solid rgba(245, 241, 232, 0.1);
+        }
+        
+        .tool-card:hover {
+            background: rgba(245, 241, 232, 0.1);
+            transform: translateY(-8px);
+        }
+        
+        .tool-title {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--warm-gold);
+            font-weight: 500;
+        }
+        
+        .tool-description {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        
+        /* Classes section */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 64px;
+            margin-top: 80px;
+        }
+        
+        .class-card {
+            background: white;
+            padding: 48px;
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+        }
+        
+        .class-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--terracotta-red);
+            transition: height 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .class-card:hover::before {
+            height: 100%;
+        }
+        
+        .class-card:hover {
+            transform: translateX(-8px);
+            box-shadow: 0 24px 48px rgba(58, 50, 38, 0.1);
+        }
+        
+        .class-name {
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: var(--deep-earth);
+            font-weight: 500;
+        }
+        
+        .class-description {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--deep-earth);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--deep-earth);
+            color: var(--soft-cream);
+            padding: 120px 5% 48px;
+            text-align: center;
+        }
+        
+        .footer-headline {
+            font-size: clamp(48px, 8vw, 120px);
+            margin-bottom: 64px;
+        }
+        
+        .footer-info {
+            font-size: 20px;
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+        
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .sticky-cta.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Pull quote styling */
+        .pull-quote {
+            font-size: clamp(24px, 4vw, 56px);
+            line-height: 1.3;
+            margin: 120px 0;
+            text-align: center;
+            color: var(--terra-cotta);
+            font-weight: 200;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Navigation (minimal) */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 32px 5%;
+            z-index: 100;
+            background: transparent;
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .nav.scrolled {
+            background: rgba(245, 241, 232, 0.95);
+            padding: 16px 5%;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-logo {
+            font-size: 24px;
+            color: white;
+            font-weight: 300;
+            text-decoration: none;
+        }
+        
+        .nav.scrolled .nav-logo {
+            color: var(--deep-earth);
+        }
+        
+        /* Studio images section */
+        .studio-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .studio-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <a href="#" class="nav-logo headline-font">יוגה לאיה</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-PKUUEY2P82PhXOp05rZXeSV2/user-hks5jqiWHnquiwWw9ncMf5Hb/img-lRWBVQ257Lg3t9JBieylFNqQ.png?st=2026-05-12T15%3A54%3A43Z&se=2026-05-12T17%3A54%3A43Z&sp=r&sv=2026-02-06&sr=b&rscd=inline&rsct=image/png&skoid=7daae675-7b42-4e2e-ab4c-8d8419a28d99&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-05-11T21%3A22%3A35Z&ske=2026-05-12T21%3A22%3A35Z&sks=b&skv=2026-02-06&sig=hPYBFMs2Ek2UVi7/eBpZdV/IAMUbchsyCUGI9asnhiM%3D" alt="יוגה" class="hero-bg" id="heroBg">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-headline headline-font" id="heroHeadline">
+                המרכז לויג'נאנה יוגה בחיפה
+            </h1>
+            <h2 class="hero-subhead headline-font" id="heroSubhead">
+                ברוכים הבאים ליוגה לאיה
+            </h2>
+            <p class="hero-quote body-font" id="heroQuote">
+                יוגה היא הגבלת תנודות התודעה… אימון זה מכה שורש כשמבוצע כראוי, בהתמדה ולאורך זמן
+                <br><br>
+                <em>(יוגה סוטרות של פטאנג'לי)</em>
+            </p>
+            <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-button" id="heroCta" target="_blank">
+                הרשמו לשיעור היכרות
+            </a>
+        </div>
+        
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="section" id="intro">
+        <div class="split-section">
+            <div>
+                <h2 class="section-headline headline-font">
+                    המסע פנימה
+                </h2>
+                <div class="section-body body-font">
+                    <p>
+                        תרגול יוגה משלב פעילות גופנית לצד חקירת ואימון התודעה. תרגול קבוע ביוגה מסייע בהרגעת הגוף והנפש ולכן היא מומלצת מאוד במיוחד לאלה מאתנו שחשים עצמם במרוץ בלתי פוסק בין העבודה, הבית, המטלות ושגרת היום יום.
+                    </p>
+                </div>
+            </div>
+            <div>
+                <img src="https://yogalaya.co.il/wp-content/uploads/2025/03/DSC_0229-MOTION-1.gif" alt="תרגול יוגה" class="featured-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy-section" id="philosophy">
+        <h2 class="philosophy-headline headline-font">
+            מקור המילה יוגה בסנסקריט<br>ומשמעותה היא "איחוד"
+        </h2>
+        <div class="section-body body-font" style="max-width: 900px; margin: 0 auto;">
+            <p>
+                כלומר היוגה היא דרך חיים שבאמצעותה יכול האדם למצוא את החיבור שלו עם הרוח ובעזרת כך ללמוד לחיות את חייו מתוך רוגע ואיזון פנימי.
+            </p>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <h3 class="tool-title">ASANA</h3>
+                <p class="tool-description">תנוחות גוף ותנועה</p>
+            </div>
+            <div class="tool-card">
+                <h3 class="tool-title">PRANAYAMA</h3>
+                <p class="tool-description">תרגילי נשימה</p>
+            </div>
+            <div class="tool-card">
+                <h3 class="tool-title">מדיטציה</h3>
+                <p class="tool-description">התבוננות ושקט פנימי</p>
+            </div>
+            <div class="tool-card">
+                <h3 class="tool-title">לימוד עצמי</h3>
+                <p class="tool-description">לימוד פילוסופיה וחקירה פנימית</p>
+            </div>
+        </div>
+        
+        <div class="pull-quote headline-font" style="color: var(--warm-gold); margin-top: 120px;">
+            היוגה התפתחה בהודו כבר לפני אלפי שנה
+        </div>
+    </section>
+
+    <!-- Tradition Section -->
+    <section class="section" id="tradition">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-headline headline-font">
+                Hatha Yoga<br>הבסיס לכל הזרמים
+            </h2>
+            <div class="section-body body-font">
+                <p style="margin-bottom: 32px;">
+                    כבר אז האנשים חיפשו דרך להיות מאוזנים, רגועים, בריאים ומאושרים יותר. ביוגה ישנם זרמים שונים המגלמים שיטות אימון שונות ששמות דגש על חלקים שונים בתוכינו. המוכרת ביותר היא ה-HATHA YOGA. זו האסכולה שמלמדת תרגול בעזרת הגוף, גם ככלי לבריאות, חיוניות ואריכות ימים, וגם ככלי להשפעה ישירה על התודעה שלנו - איזון פנימי, התפתחות רוחנית והעצמת האיכויות הפנימיות שלנו.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    כל שיטת יוגה שבה פורסים מזרון, עושים תרגול עם הגוף, נשימה ומדיטציה היא HATHA YOGA.
+                </p>
+                <p>
+                    אז מה זה כל השיטות השונות שאנחנו שומעים עליהן? אשטנגה, איינגר, ויניאסא, ויג'נאנה, שאדו יוגה, שיואננדה ועוד ועוד ועוד… (הן צצות כפטריות אחרי הגשם בשנים האחרונות..)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="section" id="approach" style="background: white;">
+        <div class="split-section">
+            <div>
+                <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240913_091121-1024x577.jpg" alt="סטודיו יוגה" class="featured-image">
+            </div>
+            <div>
+                <h2 class="section-headline headline-font">
+                    איזו יוגה אנחנו עושים?
+                </h2>
+                <div class="section-body body-font">
+                    <p style="margin-bottom: 24px;">
+                        הייתי אומרת שאני מלמדת HATHA YOGA בהשראת המורים היקרים שלי. התחלתי לתרגל בגיל 15 ומאז זכיתי ללמוד ולהתאמן תחת מורים מדהימים ושונים מאוד. מכולם למדתי והם עיצבו את התפיסה שלי את היוגה והאימון.
+                    </p>
+                    <p style="margin-bottom: 24px;">
+                        במשך שנים רבות למדתי עם אורית סן גופטה - המייסדת של ויג'נאנה יוגה, והוכשרתי כמורה לויג'נאנה יוגה. א"כ החיים הובילו אותי ללמוד שנים ארוכות עם דודי מלכא, שמלמד שאדו יוגה, ויחד עם תרגול של שנים במדיטצית ויפאסנה, אני חושבת שהאימון וההוראה שלי הן בהשראת המורים וה"זרמים" האלה.
+                    </p>
+                    <p>
+                        אימון היוגה מתאפיין בעבודה על אסאנות – אלו הן תנוחות שבשילוב עם תרגילי נשימה (פראנאיאמה) ומדיטאציה עוזרות לטהר את הנפש ואת הגוף ולהירגע. מה שמייחד את היוגה על פני אימוני כושר או כל פעילות גופנית אחרת, זה שהיוגה איננה תחרותית או הישגית.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pull Quote -->
+    <div class="pull-quote headline-font">
+        אנו מתאמנים מתוך התבוננות פנימה<br>
+        וההתייחסות בשיעורים ייחודית לכל אחד
+    </div>
+
+    <!-- Classes Section -->
+    <section class="section" id="classes">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <h2 class="section-headline headline-font" style="text-align: center; margin-bottom: 80px;">
+                מחפשים קורס יוגה בחיפה?
+            </h2>
+            
+            <div class="classes-grid">
+                <div class="class-card">
+                    <h3 class="class-name headline-font">ויג'נאנה יוגה</h3>
+                    <p class="class-description">
+                        שיעורים לכל הרמות החל ממתחילים לגמרי ועד קורסי העמקה למתרגלי יוגה ותיקים ומורים ליוגה
+                    </p>
+                </div>
+                
+                <div class="class-card">
+                    <h3 class="class-name headline-font">שאדו יוגה</h3>
+                    <p class="class-description">
+                        תרגול דינמי המשלב תנוחות מאתגרות עם זרימה רציפה ועבודת נשימה מעמיקה
+                    </p>
+                </div>
+                
+                <div class="class-card">
+                    <h3 class="class-name headline-font">ויניאסא יוגה</h3>
+                    <p class="class-description">
+                        שיעורים עדינים ודינמיים המתאימים לכל רמות התרגול
+                    </p>
+                </div>
+                
+                <div class="class-card">
+                    <h3 class="class-name headline-font">יוגה לילדים</h3>
+                    <p class="class-description">
+                        הכרת הגוף, תרגילי נשימה ומשחקי תנועה בסביבה תומכת ומעודדת
+                    </p>
+                </div>
+                
+                <div class="class-card">
+                    <h3 class="class-name headline-font">יוגה לתינוקות ואמהות</h3>
+                    <p class="class-description">
+                        חיבור מיוחד בין אמא לתינוק דרך תנועה, מגע ונשימה משותפת
+                    </p>
+                </div>
+                
+                <div class="class-card">
+                    <h3 class="class-name headline-font">יוגה טיפולית</h3>
+                    <p class="class-description">
+                        טיפול והקלה בכאבים גופניים תוך התאמה אישית מלאה לצרכי התלמיד
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Section -->
+    <section class="section" id="studio" style="background: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-headline headline-font" style="text-align: center;">
+                הסטודיו שלנו
+            </h2>
+            <div class="section-body body-font" style="max-width: 800px; margin: 0 auto 80px; text-align: center;">
+                <p style="margin-bottom: 24px;">
+                    סטודיו הבית שלנו בחיפה נעים מאוד, עם רצפת עץ אמיתית ושפע של חניה חינמית בצמוד לסטודיו. הן ברחוב והן בחניון של בריכת מכבי הצמוד.
+                </p>
+                <p>
+                    ממוקם ברח' הביכורים 34 במרכז הכרמל שבחיפה.
+                </p>
+            </div>
+            
+            <div class="studio-gallery">
+                <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240913_091121-1024x577.jpg" alt="סטודיו יוגה 1" class="gallery-image">
+                <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240526_092954-1024x577.jpg" alt="סטודיו יוגה 2" class="gallery-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section" id="schedule">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <h2 class="section-headline headline-font">
+                שיעורים לאורך כל השבוע
+            </h2>
+            <div class="section-body body-font" style="margin-bottom: 64px;">
+                <p style="margin-bottom: 24px;">
+                    רבים אומרים כי אין להם זמן לאימון גופני. במיוחד לאותם אנשים כדאי לתרגל יוגה: התרגול נעשה באווירה שקטה ונעימה המעודדת שחרור מתחים.
+                </p>
+                <p>
+                    שיעורי ויג'נאנה יוגה בחיפה מתקיימים לאורך כל השבוע בשעות שונות כדי שתוכלו לבחור את היום והשעה המתאימים לכם במהלך השבוע ולשלב את האימון בתוך שגרת חייכם העמוסה. לבעלי שגרה עמוסה במיוחד מתקיימים שיעורי יוגה פרטניים, המותאמים לצרכיו האישיים של התלמיד.
+                </p>
+            </div>
+            <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-button" target="_blank">
+                לוח זמנים והרשמה
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <h2 class="footer-headline headline-font">
+            להתראות ביוגה!
+        </h2>
+        <div class="footer-info body-font">
+            <p>רח' הביכורים 34, מרכז הכרמל, חיפה</p>
+            <p style="margin-top: 16px;">כמו כן מתקיימים שיעורים בכפר האומנים עין הוד ובקיבוץ בית אורן שבחוף הכרמל</p>
+        </div>
+        <div style="margin-top: 64px; padding-top: 48px; border-top: 1px solid rgba(245,241,232,0.2);">
+            <p style="opacity: 0.6; font-size: 14px;">© 2025 יוגה לאיה חיפה. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-button" target="_blank">
+            הרשמו לשיעור
+        </a>
+    </div>
+
+    <script>
+        // GSAP Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animations
+        const tl = gsap.timeline({
+            defaults: { duration: 1.2, ease: "power3.out" }
+        });
+
+        tl.to("#heroHeadline", { opacity: 1, y: 0, duration: 1.4 }, 0.3)
+          .to("#heroSubhead", { opacity: 1, y: 0 }, 0.6)
+          .to("#heroQuote", { opacity: 1, y: 0 }, 0.9)
+          .to("#heroCta", { opacity: 1, y: 0, scale: 1 }, 1.2)
+          .to("#scrollIndicator", { opacity: 0.7 }, 1.5);
+
+        // Ken Burns effect on hero background
+        gsap.to("#heroBg", {
+            scale: 1.15,
+            duration: 20,
+            ease: "none",
+            repeat: -1,
+            yoyo: true
+        });
+
+        // Navigation scroll behavior
+        const nav = document.getElementById('mainNav');
+        ScrollTrigger.create({
+            trigger: "body",
+            start: "100px top",
+            end: "bottom bottom",
+            onEnter: () => nav.classList.add('scrolled'),
+            onLeaveBack: () => nav.classList.remove('scrolled')
+        });
+
+        // Sticky CTA behavior
+        const stickyCta = document.getElementById('stickyCta');
+        ScrollTrigger.create({
+            trigger: "#intro",
+            start: "top center",
+            end: "#schedule bottom",
+            onEnter: () => stickyCta.classList.add('visible'),
+            onLeave: () => stickyCta.classList.remove('visible'),
+            onEnterBack: () => stickyCta.classList.add('visible'),
+            onLeaveBack: () => stickyCta.classList.remove('visible')
+        });
+
+        // Scroll-triggered animations for sections
+        gsap.utils.toArray('.section').forEach((section) => {
+            gsap.from(section.querySelectorAll('.section-headline'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                    end: "top 20%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                y: 100,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            gsap.from(section.querySelectorAll('.section-body'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 75%",
+                    end: "top 20%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                y: 80,
+                duration: 1,
+                ease: "power3.out",
+                delay: 0.3
+            });
+        });
+
+        // Featured images parallax & reveal
+        gsap.utils.toArray('.featured-image').forEach((img) => {
+            gsap.from(img, {
+                scrollTrigger: {
+                    trigger: img,
+                    start: "top 85%",
+                    end: "top 20%",
+                    scrub: 1
+                },
+                scale: 0.9,
+                opacity: 0,
+                y: 100,
+                ease: "none"
+            });
+        });
+
+        // Tool cards stagger animation
+        gsap.from('.tool-card', {
+            scrollTrigger: {
+                trigger: '.tools-grid',
+                start: "top 80%",
+                end: "top 20%",
+                toggleActions: "play none none reverse"
+            },
+            opacity: 0,
+            y: 80,
+            stagger: 0.15,
+            duration: 0.8,
+            ease: "power3.out"
+        });
+
+        // Class cards stagger animation
+        gsap.from('.class-card', {
+            scrollTrigger: {
+                trigger: '.classes-grid',
+                start: "top 80%",
+                end: "top 20%",
+                toggleActions: "play none none reverse"
+            },
+            opacity: 0,
+            x: -80,
+            stagger: 0.12,
+            duration: 0.9,
+            ease: "power3.out"
+        });
+
+        // Pull quotes animation
+        gsap.utils.toArray('.pull-quote').forEach((quote) => {
+            gsap.from(quote, {
+                scrollTrigger: {
+                    trigger: quote,
+                    start: "top 80%",
+                    end: "top 30%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                scale: 0.95,
+                duration: 1.5,
+                ease: "power3.out"
+            });
+        });
+
+        // Gallery images reveal
+        gsap.from('.gallery-image', {
+            scrollTrigger: {
+                trigger: '.studio-gallery',
+                start: "top 80%",
+                end: "top 20%",
+                toggleActions: "play none none reverse"
+            },
+            opacity: 0,
+            scale: 0.95,
+            y: 60,
+            stagger: 0.2,
+            duration: 1,
+            ease: "power3.out"
+        });
+
+        // Footer animation
+        gsap.from('.footer-headline', {
+            scrollTrigger: {
+                trigger: '.footer',
+                start: "top 80%",
+                end: "top 20%",
+                toggleActions: "play none none reverse"
+            },
+            opacity: 0,
+            y: 100,
+            scale: 0.9,
+            duration: 1.2,
+            ease: "power3.out"
+        });
+
+        // Philosophy section reveal
+        gsap.from('.philosophy-headline', {
+            scrollTrigger: {
+                trigger: '.philosophy-section',
+                start: "top 70%",
+                end: "top 20%",
+                toggleActions: "play none none reverse"
+            },
+            opacity: 0,
+            y: 80,
+            duration: 1.3,
+            ease: "power3.out"
+        });
+
+        // Smooth scroll for anchor links (if needed)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        gsap.to(window, {
+                            duration: 1.5,
+                            scrollTo: { y: target, offsetY: 0 },
+                            ease: "power3.inOut"
+                        });
+                    }
+                }
+            });
+        });
+
+        // Parallax scroll for philosophy section background
+        gsap.to('.philosophy-section', {
+            scrollTrigger: {
+                trigger: '.philosophy-section',
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1
+            },
+            backgroundPosition: "50% 100px",
+            ease: "none"
+        });
+    </script>
+
+</body>
+</html>

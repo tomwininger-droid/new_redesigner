@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Agency | CRM & Prospecting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'agency-black': '#050505',
+                        'agency-gold': '#D4AF37',
+                        'agency-gray': '#121212',
+                        'accent-blue': '#3B82F6',
+                        'card-bg': '#1A1A1A'
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .prospect-row {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .prospect-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(10px);
+            border-bottom-color: rgba(59, 130, 246, 0.3);
+        }
+        .detail-popover {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            transform: translateY(10px);
+        }
+        .prospect-row:hover .detail-popover {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .status-badge {
+            padding: 2px 10px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .status-open { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .status-contacted { background: rgba(245, 158, 11, 0.1); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .status-closed { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        
+        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="p-6 border-b border-white/5 flex justify-between items-center sticky top-0 z-50 glass">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-accent-blue rounded-lg flex items-center justify-center font-black text-xl">A</div>
+            <div>
+                <h1 class="font-display text-xl font-black tracking-tighter uppercase">Agency <span class="text-accent-blue">Internal</span></h1>
+                <p class="text-white/30 text-[10px] uppercase font-bold tracking-[0.2em]">Crm & Prospecting</p>
+            </div>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="window.location.reload()" class="hover:bg-white/5 p-2 rounded-lg transition-all">
+                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </button>
+            <button class="bg-accent-blue hover:bg-blue-600 px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-500/20">NEW CRAWL</button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-10 px-6">
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-4 gap-4 mb-10">
+            <div class="glass p-4 rounded-xl">
+                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Prospects</p>
+                <p id="total-prospects" class="text-2xl font-display font-bold">0</p>
+            </div>
+            <div class="glass p-4 rounded-xl">
+                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Open</p>
+                <p id="open-prospects" class="text-2xl font-display font-bold text-accent-blue">0</p>
+            </div>
+            <div class="glass p-4 rounded-xl">
+                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Contacted</p>
+                <p id="contacted-prospects" class="text-2xl font-display font-bold text-yellow-500">0</p>
+            </div>
+            <div class="glass p-4 rounded-xl">
+                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Conv.</p>
+                <p class="text-2xl font-display font-bold text-green-500">24%</p>
+            </div>
+        </div>
+
+        <!-- List Header -->
+        <div class="flex items-center px-6 py-3 text-[10px] font-black uppercase text-white/30 tracking-widest border-b border-white/5">
+            <div class="w-12">Img</div>
+            <div class="flex-1 px-4">Domain / URL</div>
+            <div class="w-32">Status</div>
+            <div class="w-40 text-right">Last Analyzed</div>
+        </div>
+
+        <!-- Prospect List -->
+        <div id="prospect-list" class="divide-y divide-white/5">
+            <div class="py-20 text-center opacity-20 text-sm italic">Initializing list...</div>
+        </div>
+    </main>
+
+    <!-- Detailed Modal -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-agency-gray border-l border-white/10 shadow-2xl p-10 overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-8 right-8 text-white/20 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchProspects() {
+            try {
+                const response = await fetch('/api/prospects');
+                const data = await response.json();
+                renderProspects(data);
+                updateStats(data);
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('prospect-list').innerHTML = `<div class="p-10 text-center text-red-500">Error connecting to API.</div>`;
+            }
+        }
+
+        function updateStats(data) {
+            document.getElementById('total-prospects').innerText = data.length;
+            document.getElementById('open-prospects').innerText = data.filter(p => p.status === 'open').length;
+            document.getElementById('contacted-prospects').innerText = data.filter(p => p.status === 'contacted').length;
+        }
+
+        function renderProspects(data) {
+            const list = document.getElementById('prospect-list');
+            list.innerHTML = '';
+
+            data.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'prospect-row relative flex items-center p-4 cursor-pointer group';
+                row.onclick = () => openDetails(p.id);
+                
+                row.innerHTML = `
+                    <div class="w-12 h-12 rounded-lg overflow-hidden bg-white/5">
+                        <img src="${p.screenshot}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <div class="flex-1 px-6">
+                        <h3 class="font-bold text-sm tracking-tight">${p.id}</h3>
+                        <p class="text-[10px] text-white/30 line-clamp-1">${p.url}</p>
+                    </div>
+                    <div class="w-32">
+                        <span class="status-badge status-${p.status}">${p.status}</span>
+                    </div>
+                    <div class="w-40 text-right text-[10px] text-white/20 font-mono">
+                        ${new Date(p.timestamp).toLocaleDateString()}
+                    </div>
+
+                    <!-- HOVER PREVIEW -->
+                    <div class="detail-popover absolute left-1/2 -top-24 -translate-x-1/2 w-80 glass p-4 rounded-xl z-10 shadow-2xl">
+                        <h4 class="text-[10px] font-black text-accent-blue uppercase mb-2">Analysis Preview</h4>
+                        <p class="text-[11px] text-white/70 italic leading-relaxed line-clamp-3">"${p.problems}"</p>
+                        <div class="mt-2 text-[9px] text-white/40 flex justify-between">
+                            <span>Click for full audit</span>
+                            <span>Redesign Ready →</span>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        async function openDetails(id) {
+            const response = await fetch('/api/prospects');
+            const data = await response.json();
+            const p = data.find(p => p.id === id);
+            if (!p) return;
+
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="mb-10">
+                    <span class="status-badge status-${p.status} mb-4 inline-block">${p.status}</span>
+                    <h1 class="text-3xl font-display font-black tracking-tighter uppercase mb-2">${p.id}</h1>
+                    <a href="${p.url}" target="_blank" class="text-accent-blue text-xs hover:underline">${p.url}</a>
+                </div>
+
+                <div class="space-y-12">
+                    <section>
+                        <h2 class="text-white/20 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Old Site Style Guide</h2>
+                        <div class="bg-white/5 p-6 rounded-xl border border-white/5 text-xs text-white/60 leading-relaxed whitespace-pre-wrap">${p.current_style_guide || 'No data captured.'}</div>
+                    </section>
+
+                    <section>
+                        <h2 class="text-red-500/50 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Design Audit & Recommendations</h2>
+                        <div class="bg-red-500/5 p-6 rounded-xl border border-red-500/10 text-xs text-white/80 leading-relaxed whitespace-pre-wrap">${p.full_audit}</div>
+                    </section>
+                    
+                    <section>
+                        <h2 class="text-accent-blue/50 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Redesign Creative Brief</h2>
+                        <div class="bg-accent-blue/5 p-6 rounded-xl border border-accent-blue/10 text-xs text-white/80 leading-relaxed whitespace-pre-wrap">${p.full_brief}</div>
+                    </section>
+
+                    <div class="pt-8 flex gap-4">
+                        <a href="${p.id.split('.')[0]}.html" target="_blank" class="flex-1 bg-white text-black text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-accent-blue hover:text-white transition-all">View Redesign</a>
+                        <button class="flex-1 border border-white/10 text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/5 transition-all">Mark Contacted</button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        fetchProspects();
+    </script>
+</body>
+</html>

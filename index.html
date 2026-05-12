@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוגה לאיה - מרכז ויג'נאנא יוגה בחיפה</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Assistant', 'Heebo', sans-serif;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+        
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            animation: grain 8s steps(10) infinite;
+        }
+        
+        .gradient-mesh {
+            background: radial-gradient(at 20% 30%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+                        radial-gradient(at 80% 70%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+                        radial-gradient(at 40% 80%, rgba(34, 197, 94, 0.06) 0px, transparent 50%);
+        }
+        
+        .organic-blob {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+        
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f6f7f6',
+                            100: '#e3e7e3',
+                            200: '#c7cfc7',
+                            300: '#9db5a4',
+                            400: '#739985',
+                            500: '#557d66',
+                            600: '#426350',
+                            700: '#364f41',
+                            800: '#2d4136',
+                            900: '#26362d',
+                        },
+                        sand: {
+                            50: '#faf9f7',
+                            100: '#f5f3ef',
+                            200: '#e8e2dc',
+                            300: '#d9cfc4',
+                            400: '#c5b5a5',
+                            500: '#b09b88',
+                            600: '#9d8672',
+                            700: '#836f5f',
+                            800: '#6c5d51',
+                            900: '#594e44',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-gray-900 overflow-x-hidden">
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 right-0 left-0 z-50 backdrop-blur-md bg-sand-50/80 border-b border-sage-200/30">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-12">
+                    <a href="#" class="text-2xl font-bold tracking-tight text-sage-800">יוגה לאיה</a>
+                    <div class="hidden md:flex gap-8">
+                        <a href="#about" class="text-sm font-medium text-gray-700 hover:text-sage-700 transition-colors duration-200">אודות</a>
+                        <a href="#classes" class="text-sm font-medium text-gray-700 hover:text-sage-700 transition-colors duration-200">שיעורים</a>
+                        <a href="#schedule" class="text-sm font-medium text-gray-700 hover:text-sage-700 transition-colors duration-200">מערכת שעות</a>
+                        <a href="#contact" class="text-sm font-medium text-gray-700 hover:text-sage-700 transition-colors duration-200">צור קשר</a>
+                    </div>
+                </div>
+                <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" 
+                   target="_blank"
+                   class="inline-flex items-center gap-2 px-6 py-3 bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-sage-700/20 active:scale-[0.98]">
+                    <span>הרשמה לשיעור</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[100dvh] flex items-center pt-20 gradient-mesh overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 right-[10%] w-[400px] h-[400px] bg-sage-400 organic-blob" style="animation-delay: 0s;"></div>
+            <div class="absolute bottom-40 left-[15%] w-[300px] h-[300px] bg-pink-300 organic-blob" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 right-[60%] w-[250px] h-[250px] bg-emerald-300 organic-blob" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="relative max-w-[1400px] mx-auto px-6 md:px-12 py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block px-4 py-2 bg-sage-100 text-sage-800 text-sm font-medium rounded-full border border-sage-200/50">
+                        מרכז ויג'נאנא יוגה בחיפה
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tighter leading-none text-gray-900">
+                        דרך חיים של<br/>
+                        <span class="text-sage-700">איזון פנימי</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-[600px]">
+                        תרגול יוגה משלב פעילות גופנית לצד חקירת ואימון התודעה. אימון זה מכה שורש כשמבוצע כראוי, בהתמדה ולאורך זמן.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" 
+                           target="_blank"
+                           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-sage-700 hover:bg-sage-800 text-white font-medium rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-sage-700/30 active:scale-[0.98]">
+                            <span>התחל את המסע</span>
+                        </a>
+                        <a href="#about" 
+                           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-gray-50 text-gray-900 font-medium rounded-full border border-gray-200 transition-all duration-300 hover:shadow-lg active:scale-[0.98]">
+                            <span>קרא עוד</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="relative rounded-[3rem] overflow-hidden shadow-2xl shadow-sage-900/20">
+                        <img src="https://picsum.photos/seed/yoga-meditation/800/900" 
+                             alt="יוגה ומדיטציה"
+                             class="w-full h-auto object-cover"
+                             loading="eager">
+                        <div class="absolute inset-0 bg-gradient-to-t from-sage-900/40 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 w-48 h-48 bg-sand-200 rounded-full blur-3xl opacity-60"></div>
+                    <div class="absolute -top-8 -left-8 w-64 h-64 bg-sage-200 rounded-full blur-3xl opacity-40"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="about" class="relative py-32 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="text-center mb-20">
+                <div class="inline-block px-4 py-2 bg-sage-100 text-sage-800 text-sm font-medium rounded-full border border-sage-200/50 mb-6">
+                    פילוסופיה
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
+                    מה זו יוגה?
+                </h2>
+                <p class="text-lg text-gray-600 max-w-[700px] mx-auto leading-relaxed">
+                    יוגה היא דרך חיים שבאמצעותה יכול האדם למצוא את החיבור שלו עם הרוח
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
+                <div class="space-y-6 p-10 bg-sand-50 rounded-[2.5rem] border border-sand-200/50 hover-lift">
+                    <div class="w-16 h-16 bg-sage-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">אסאנות - תנוחות גוף</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        תנוחות גוף ותנועה המסייעות לטהר את הנפש ואת הגוף. כל תנוחה מעוצבת בקפידה כדי להשפיע על התודעה ולהביא לאיזון פנימי.
+                    </p>
+                </div>
+
+                <div class="space-y-6 p-10 bg-sand-50 rounded-[2.5rem] border border-sand-200/50 hover-lift">
+                    <div class="w-16 h-16 bg-sage-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">פראנאיאמה - תרגילי נשימה</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        שליטה בנשימה המובילה לשליטה בתודעה. הנשימה היא הגשר בין הגוף והנפש, והיא כלי רב עוצמה לשינוי מצב התודעה.
+                    </p>
+                </div>
+
+                <div class="space-y-6 p-10 bg-sand-50 rounded-[2.5rem] border border-sand-200/50 hover-lift">
+                    <div class="w-16 h-16 bg-sage-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">מדיטציה</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        תרגול התבוננות פנימית והרגעת התודעה. המדיטציה מאפשרת לנו לצפות במחשבות ובתחושות מבלי להיסחף אחריהן.
+                    </p>
+                </div>
+
+                <div class="space-y-6 p-10 bg-sand-50 rounded-[2.5rem] border border-sand-200/50 hover-lift">
+                    <div class="w-16 h-16 bg-sage-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">לימוד עצמי וחקירה פנימית</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        לימוד פילוסופיה יוגית וחקירה של העולם הפנימי שלנו. הבנת עצמנו היא המפתח לשינוי אמיתי ולחיים מלאי משמעות.
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative rounded-[3rem] overflow-hidden bg-gradient-to-br from-sage-700 to-sage-900 p-12 md:p-16">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+                <div class="relative max-w-[900px]">
+                    <svg class="w-12 h-12 text-sage-300 mb-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                    <blockquote class="text-2xl md:text-3xl font-medium text-white leading-relaxed mb-6">
+                        יוגה היא הגבלת תנודות התודעה… אימון זה מכה שורש כשמבוצע כראוי, בהתמדה ולאורך זמן
+                    </blockquote>
+                    <cite class="text-sage-300 text-lg not-italic">— יוגה סוטרות של פטאנג'לי</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes" class="relative py-32 bg-sand-50">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="text-center mb-20">
+                <div class="inline-block px-4 py-2 bg-sage-100 text-sage-800 text-sm font-medium rounded-full border border-sage-200/50 mb-6">
+                    סוגי שיעורים
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
+                    מגוון שיעורי יוגה
+                </h2>
+                <p class="text-lg text-gray-600 max-w-[700px] mx-auto leading-relaxed">
+                    במרכז מתקיימים שיעורים לכל הרמות, מהמתחילים לגמרי ועד המתקדמים
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Class Card 1 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/vijnana-yoga/600/450" 
+                             alt="ויג'נאנה יוגה"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-sage-100 text-sage-800 text-xs font-medium rounded-full">
+                            לכל הרמות
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">ויג'נאנה יוגה</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            שיטה עדינה ומעמיקה המשלבת תנוחות, נשימה ומדיטציה. מתאימה למתחילים ולמתקדמים כאחד.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Class Card 2 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/shadow-yoga/600/450" 
+                             alt="שאדו יוגה"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-sage-100 text-sage-800 text-xs font-medium rounded-full">
+                            מתקדמים
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">שאדו יוגה</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            תרגול דינמי ומאתגר המבוסס על עקרונות אומנויות לחימה פנימיות. מפתח כוח, גמישות וריכוז.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Class Card 3 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/vinyasa-yoga/600/450" 
+                             alt="ויניאסה יוגה"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-sage-100 text-sage-800 text-xs font-medium rounded-full">
+                            בינוני
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">ויניאסה יוגה</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            זרימה דינמית של תנוחות המסונכרנות עם הנשימה. תרגול קצבי ומרגיע שמחזק ומגמיש.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Class Card 4 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/kids-yoga/600/450" 
+                             alt="יוגה לילדים"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-pink-100 text-pink-800 text-xs font-medium rounded-full">
+                            ילדים
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">יוגה לילדים</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            שיעורים מהנים ומעשירים לילדים. מפתחים מודעות לגוף, ריכוז וביטחון עצמי בצורה משחקית.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Class Card 5 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/baby-yoga/600/450" 
+                             alt="יוגה לתינוקות ואמהות"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-pink-100 text-pink-800 text-xs font-medium rounded-full">
+                            אמהות ותינוקות
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">יוגה לתינוקות ואמהות</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            שיעורים מיוחדים המחברים בין אם לתינוק. מחזקים את הקשר ומסייעים להתאוששות אחרי הלידה.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Class Card 6 -->
+                <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-sand-200/50 hover-lift">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/therapeutic-yoga/600/450" 
+                             alt="יוגה טיפולית"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-medium rounded-full">
+                            טיפולי
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">יוגה טיפולית</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            שיעורים פרטניים או קבוצתיים המותאמים לצרכים אישיים. מסייעים בהתמודדות עם בעיות גופניות ונפשיות.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Section -->
+    <section class="relative py-32 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block px-4 py-2 bg-sage-100 text-sage-800 text-sm font-medium rounded-full border border-sage-200/50">
+                        הסטודיו שלנו
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900">
+                        מרחב מזמין<br/>
+                        <span class="text-sage-700">בלב הכרמל</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            סטודיו הבית שלנו בחיפה נעים מאוד, עם רצפת עץ אמיתית ושפע של חניה חינמית בצמוד לסטודיו.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">מיקום מרכזי</h3>
+                                    <p class="text-gray-600">רח' הביכורים 34, מרכז הכרמל, חיפה</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">חניה נוחה</h3>
+                                    <p class="text-gray-600">חניה חינמית ברחוב ובחניון בריכת מכבי הצמוד</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">אווירה ביתית</h3>
+                                    <p class="text-gray-600">סטודיו מעוצב עם רצפת עץ אמיתית ואווירה חמה</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-6">
+                            <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-sage-900/10">
+                                <img src="https://picsum.photos/seed/studio-1/400/500" 
+                                     alt="סטודיו פנים"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-sage-900/10">
+                                <img src="https://picsum.photos/seed/studio-3/400/300" 
+                                     alt="פרטי סטודיו"
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="space-y-6 pt-12">
+                            <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-sage-900/10">
+                                <img src="https://picsum.photos/seed/studio-2/400/400" 
+                                     alt="אזור תרגול"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-sage-900/10">
+                                <img src="https://picsum.photos/seed/studio-4/400/400" 
+                                     alt="אזור מדיטציה"
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="schedule" class="relative py-32 bg-gradient-to-br from-sage-700 to-sage-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 right-[20%] w-[500px] h-[500px] bg-white organic-blob"></div>
+            <div class="absolute bottom-20 left-[10%] w-[400px] h-[400px] bg-white organic-blob" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="relative max-w-[1400px] mx-auto px-6 md:px-12 text-center">
+            <div class="max-w-[900px] mx-auto space-y-8">
+                <div class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm text-white text-sm font-medium rounded-full border border-white/20">
+                    הצטרפו אלינו
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-white">
+                    מוכנים להתחיל את המסע?
+                </h2>
+                <p class="text-xl text-sage-100 leading-relaxed max-w-[700px] mx-auto">
+                    הרשמו לשיעור היכרות והתחילו את דרככם לאיזון פנימי ורוגע. אנחנו מזמינים אתכם לחוות את העוצמה של תרגול יוגה קבוע.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+                    <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" 
+                       target="_blank"
+                       class="inline-flex items-center justify-center gap-2 px-10 py-5 bg-white hover:bg-sand-50 text-sage-900 font-semibold rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-white/30 active:scale-[0.98] text-lg">
+                        <span>הרשמה לשיעור היכרות</span>
+                    </a>
+                    <a href="#contact" 
+                       class="inline-flex items-center justify-center gap-2 px-10 py-5 bg-transparent hover:bg-white/10 text-white font-semibold rounded-full border-2 border-white/30 transition-all duration-300 active:scale-[0.98] text-lg">
+                        <span>צור קשר</span>
+                    </a>
+                </div>
+                <div class="pt-8 flex flex-wrap justify-center gap-8 text-sage-100">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>שיעורים לכל הרמות</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>מורים מוסמכים וותיקים</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>מיקום מרכזי וחניה חינמית</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-32 bg-sand-50">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="text-center mb-20">
+                <div class="inline-block px-4 py-2 bg-sage-100 text-sage-800 text-sm font-medium rounded-full border border-sage-200/50 mb-6">
+                    יצירת קשר
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
+                    נשמח לשמוע ממך
+                </h2>
+                <p class="text-lg text-gray-600 max-w-[700px] mx-auto leading-relaxed">
+                    יש לך שאלות? רוצה לדעת עוד על השיעורים? צור קשר ונחזור אליך בהקדם
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="space-y-8">
+                    <div class="p-8 bg-white rounded-[2.5rem] border border-sand-200/50 space-y-6">
+                        <h3 class="text-2xl font-bold text-gray-900">פרטי התקשרות</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900 mb-1">כתובת</div>
+                                    <p class="text-gray-600">רח' הביכורים 34<br/>מרכז הכרמל, חיפה</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900 mb-1">שעות פעילות</div>
+                                    <p class="text-gray-600">ראשון - חמישי: 7:00 - 21:00<br/>שישי: 7:00 - 14:00</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-sage-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900 mb-1">דוא"ל</div>
+                                    <a href="mailto:info@yogalaya.co.il" class="text-sage-700 hover:text-sage-800 transition-colors">
+                                        info@yogalaya.co.il
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-8 bg-gradient-to-br from-sage-100 to-sage-200 rounded-[2.5rem] border border-sage-200/50">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">מיקומים נוספים</h3>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sage-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                <span>כפר האומנים עין הוד</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sage-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                <span>קיבוץ בית אורן, חוף הכרמל</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[2.5rem] border border-sand-200/50">
+                    <form class="space-y-6">
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-medium text-gray-900">שם מלא</label>
+                            <input type="text" id="name" name="name" 
+                                   class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="איך קוראים לך?">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-medium text-gray-900">דוא"ל</label>
+                            <input type="email" id="email" name="email" 
+                                   class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="your@email.com">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="phone" class="block text-sm font-medium text-gray-900">טלפון</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="050-1234567">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="message" class="block text-sm font-medium text-gray-900">הודעה</label>
+                            <textarea id="message" name="message" rows="5"
+                                      class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-200 resize-none"
+                                      placeholder="ספר לנו קצת על עצמך ומה מעניין אותך..."></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full px-8 py-4 bg-sage-700 hover:bg-sage-800 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-sage-700/30 active:scale-[0.98]">
+                            שלח הודעה
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-white">יוגה לאיה</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        מרכז ויג'נאנא יוגה בחיפה. דרך חיים של איזון פנימי ורוגע.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-semibold">קישורים מהירים</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="#about" class="hover:text-sage-400 transition-colors">אודות</a>
+                        <a href="#classes" class="hover:text-sage-400 transition-colors">שיעורים</a>
+                        <a href="#schedule" class="hover:text-sage-400 transition-colors">מערכת שעות</a>
+                        <a href="#contact" class="hover:text-sage-400 transition-colors">צור קשר</a>
+                    </nav>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-semibold">סוגי יוגה</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="#" class="hover:text-sage-400 transition-colors">ויג'נאנה יוגה</a>
+                        <a href="#" class="hover:text-sage-400 transition-colors">שאדו יוגה</a>
+                        <a href="#" class="hover:text-sage-400 transition-colors">ויניאסא יוגה</a>
+                        <a href="#" class="hover:text-sage-400 transition-colors">יוגה טיפולית</a>
+                    </nav>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-semibold">עקוב אחרינו</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-sage-700 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-sage-700 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">
+                    © 2024 יוגה לאיה. כל הזכויות שמורות.
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-500 hover:text-sage-400 transition-colors">מדיניות פרטיות</a>
+                    <a href="#" class="text-gray-500 hover:text-sage-400 transition-colors">תנאי שימוש</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        const nav = document.querySelector('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.classList.add('shadow-lg', 'shadow-sage-900/5');
+            } else {
+                nav.classList.remove('shadow-lg', 'shadow-sage-900/5');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Form submission handler (placeholder)
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('תודה על פנייתך! נחזור אליך בהקדם.');
+        });
+    </script>
+</body>
+</html>

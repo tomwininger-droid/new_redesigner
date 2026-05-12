@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוגה לאיה | מרכז ויג'נאנה יוגה בחיפה</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: '#FFFCF2',
+                        brown: '#2D2D2A',
+                        honey: '#D4A574',
+                    },
+                    fontFamily: {
+                        display: ['Frank Ruhl Libre', 'Georgia', 'serif'],
+                        body: ['Assistant', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #FFFCF2;
+            color: #2D2D2A;
+            font-family: 'Assistant', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* Typography */
+        .display-massive {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-weight: 300;
+            font-size: clamp(4rem, 12vw, 14rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+        }
+        
+        .display-large {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-weight: 300;
+            font-size: clamp(3rem, 8vw, 8rem);
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+        
+        .display-medium {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-weight: 400;
+            font-size: clamp(2rem, 5vw, 5rem);
+            line-height: 1.1;
+        }
+        
+        .body-text {
+            font-family: 'Assistant', sans-serif;
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .label-text {
+            font-family: 'Assistant', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        
+        /* Hero Image with Glassmorphism */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.2) contrast(1.1);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(255, 252, 242, 0) 0%, 
+                rgba(255, 252, 242, 0.3) 50%,
+                rgba(255, 252, 242, 0.95) 100%);
+        }
+        
+        /* Magnetic Button */
+        .magnetic-btn {
+            position: relative;
+            display: inline-block;
+            padding: 1.5rem 3.5rem;
+            background: #2D2D2A;
+            color: #FFFCF2;
+            font-family: 'Assistant', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #D4A574;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .magnetic-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Section Spacing */
+        .section-padding {
+            padding: 10rem 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 5rem 1.5rem;
+            }
+        }
+        
+        /* Image Reveal Effect */
+        .image-reveal {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .image-reveal img {
+            transform: scale(1.2);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .image-reveal.revealed img {
+            transform: scale(1);
+        }
+        
+        /* Subtle Border */
+        .subtle-border {
+            border: 1px solid rgba(45, 45, 42, 0.1);
+        }
+        
+        /* Quote Styling */
+        .quote-block {
+            border-right: 3px solid #D4A574;
+            padding-right: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .quote-block {
+                border-right: none;
+                border-top: 3px solid #D4A574;
+                padding-right: 0;
+                padding-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-beige/80 backdrop-blur-md border-b border-brown/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-display font-medium text-2xl">יוגה לאיה</div>
+            <a href="#register" class="label-text hover:text-honey transition-colors duration-300">הרשמה</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-end pb-32">
+        <div class="hero-image-container absolute inset-0 z-0">
+            <img src="https://yogalaya.co.il/wp-content/uploads/2025/03/DSC_0229-MOTION-1.gif" 
+                 alt="יוגה לאיה" 
+                 class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+            <div class="label-text text-honey mb-6" data-hero-label>מרכז ויג'נאנה יוגה בחיפה</div>
+            <h1 class="display-massive text-brown mb-8" data-hero-title>
+                ברוכים<br>הבאים<br>ליוגה לאיה
+            </h1>
+            <button class="magnetic-btn" data-hero-btn>
+                <span>הרשמו לשיעור היכרות</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="section-padding bg-beige">
+        <div class="max-w-5xl mx-auto">
+            <div class="quote-block mb-24" data-quote>
+                <p class="display-medium text-brown italic mb-6">
+                    "יוגה היא הגבלת תנודות התודעה… 
+                    אימון זה מכה שורש כשמוצע כראוי, 
+                    בהתמדה ולאורך זמן"
+                </p>
+                <p class="body-text text-brown/60">— יוגה סוטרות של פטאנג'לי</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16" data-philosophy-grid>
+                <div>
+                    <h2 class="display-medium text-brown mb-8">מה זו יוגה?</h2>
+                    <p class="body-text text-brown/80 mb-6">
+                        תרגול יוגה משלב פעילות גופנית לצד חקירת ואימון התודעה. תרגול קבוע ביוגה מסייע בהרגעת הגוף והנפש ולכן היא מומלצת מאוד במיוחד לאלה מאתנו שחשים עצמם במרוץ בלתי פוסק בין העבודה, הבית, המטלות ושגרת היום יום.
+                    </p>
+                    <p class="body-text text-brown/80">
+                        מקור המילה יוגה בסנסקריט ומשמעותה היא "איחוד", כלומר היוגה היא דרך חיים שבאמצעותה יכול האדם למצוא את החיבור שלו עם הרוח ובעזרת כך ללמוד לחיות את חייו מתוך רוגע ואיזון פנימי.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="display-medium text-brown mb-8">הכלים</h3>
+                    <div class="space-y-6">
+                        <div class="subtle-border p-6 bg-white/50">
+                            <h4 class="label-text text-honey mb-3">ASANA</h4>
+                            <p class="body-text text-brown/70">תנוחות גוף ותנועה</p>
+                        </div>
+                        <div class="subtle-border p-6 bg-white/50">
+                            <h4 class="label-text text-honey mb-3">PRANAYAMA</h4>
+                            <p class="body-text text-brown/70">תרגילי נשימה</p>
+                        </div>
+                        <div class="subtle-border p-6 bg-white/50">
+                            <h4 class="label-text text-honey mb-3">מדיטציה</h4>
+                            <p class="body-text text-brown/70">התבוננות פנימית ורוגע</p>
+                        </div>
+                        <div class="subtle-border p-6 bg-white/50">
+                            <h4 class="label-text text-honey mb-3">לימוד עצמי</h4>
+                            <p class="body-text text-brown/70">פילוסופיה וחקירה פנימית</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Styles Section -->
+    <section class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="display-large text-brown mb-12 text-center" data-styles-title>איזו יוגה אנחנו עושים?</h2>
+            
+            <div class="max-w-4xl mx-auto mb-16" data-styles-intro>
+                <p class="body-text text-brown/80 text-center mb-8">
+                    הייתי אומרת שאני מלמדת HATHA YOGA בהשראת המורים היקרים שלי. התחלתי לתרגל בגיל 15 ומאז זכיתי ללמוד ולהתאמן תחת מורים מדהימים ושונים מאוד.
+                </p>
+                <p class="body-text text-brown/80 text-center">
+                    במשך שנים רבות למדתי עם אורית סן גופטה - המייסדת של ויג'נאנה יוגה, והוכשרתי כמורה לויג'נאנה יוגה. החיים הובילו אותי ללמוד שנים ארוכות עם דודי מלכא, שמלמד שאדו יוגה, ויחד עם תרגול של שנים במדיטצית ויפאסנה.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8" data-styles-cards>
+                <div class="subtle-border bg-beige p-10 hover:shadow-2xl transition-shadow duration-500">
+                    <div class="label-text text-honey mb-4">01</div>
+                    <h3 class="display-medium text-brown mb-6" style="font-size: clamp(1.5rem, 3vw, 2.5rem);">
+                        ויג'נאנה יוגה
+                    </h3>
+                    <p class="body-text text-brown/70">
+                        גישה מעמיקה המשלבת עבודה פיזית עם מודעות רוחנית
+                    </p>
+                </div>
+                
+                <div class="subtle-border bg-beige p-10 hover:shadow-2xl transition-shadow duration-500">
+                    <div class="label-text text-honey mb-4">02</div>
+                    <h3 class="display-medium text-brown mb-6" style="font-size: clamp(1.5rem, 3vw, 2.5rem);">
+                        שאדו יוגה
+                    </h3>
+                    <p class="body-text text-brown/70">
+                        תרגול דינמי ומאתגר המפתח כוח ותנועתיות
+                    </p>
+                </div>
+                
+                <div class="subtle-border bg-beige p-10 hover:shadow-2xl transition-shadow duration-500">
+                    <div class="label-text text-honey mb-4">03</div>
+                    <h3 class="display-medium text-brown mb-6" style="font-size: clamp(1.5rem, 3vw, 2.5rem);">
+                        מדיטצית ויפאסנה
+                    </h3>
+                    <p class="body-text text-brown/70">
+                        טכניקת מדיטציה עתיקה לפיתוח תובנה עמוקה
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Images Section -->
+    <section class="section-padding bg-beige">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="display-large text-brown mb-16" data-studio-title>הסטודיו שלנו</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8" data-studio-images>
+                <div class="image-reveal aspect-[4/3] overflow-hidden">
+                    <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240913_091121-1024x577.jpg" 
+                         alt="סטודיו יוגה לאיה" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="image-reveal aspect-[4/3] overflow-hidden">
+                    <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240526_092954-1024x577.jpg" 
+                         alt="שיעור יוגה" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="subtle-border bg-white p-12" data-studio-info>
+                <h3 class="display-medium text-brown mb-8">המיקום</h3>
+                <p class="body-text text-brown/80 mb-6">
+                    סטודיו הבית שלנו בחיפה נעים מאוד, עם רצפת עץ אמיתית ושפע של חניה חינמית בצמוד לסטודיו. הן ברחוב והן בחניון של בריכת מכבי הצמוד.
+                </p>
+                <p class="body-text text-brown/80 mb-6">
+                    ממוקם ברח' הביכורים 34 במרכז הכרמל שבחיפה.
+                </p>
+                <p class="body-text text-brown/80">
+                    כמו כן מתקיימים שיעורי ויג'נאנה יוגה, ויניאסה יוגה ושאדו יוגה בכפר האומנים עין הוד ובקיבוץ בית אורן שבחוף הכרמל.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="display-large text-brown mb-12" data-classes-title>שיעורי יוגה בחיפה</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12" data-classes-grid>
+                <div>
+                    <h3 class="display-medium text-brown mb-8" style="font-size: clamp(1.75rem, 4vw, 3rem);">
+                        מתחילים ומתקדמים
+                    </h3>
+                    <p class="body-text text-brown/80 mb-6">
+                        במרכז יוגה לאיה שבחיפה מתקיימים מגוון שיעורי יוגה בסגנון ויג'נאנה יוגה, שאדו יוגה, ויניאסה יוגה לכל הרמות החל ממתחילים לגמרי ועד קורסי העמקה למתרגלי יוגה ותיקים ומורים ליוגה.
+                    </p>
+                    <p class="body-text text-brown/80">
+                        ישנם שיעורים יותר עדינים ושיעורים יותר דינאמיים. כל אחד יוכל למצוא את השיעור, השעה והמורה המתאימים לו להתאמן ביוגה.
+                    </p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="subtle-border bg-beige p-8">
+                        <h4 class="label-text text-honey mb-3">יוגה לילדים</h4>
+                        <p class="body-text text-brown/70">שיעורים מותאמים לגילאי הילדות</p>
+                    </div>
+                    <div class="subtle-border bg-beige p-8">
+                        <h4 class="label-text text-honey mb-3">יוגה לתינוקות ואמהות</h4>
+                        <p class="body-text text-brown/70">שיעורים משפחתיים מיוחדים</p>
+                    </div>
+                    <div class="subtle-border bg-beige p-8">
+                        <h4 class="label-text text-honey mb-3">יוגה טיפולית</h4>
+                        <p class="body-text text-brown/70">גישה מותאמת אישית לצרכים מיוחדים</p>
+                    </div>
+                    <div class="subtle-border bg-beige p-8">
+                        <h4 class="label-text text-honey mb-3">שיעורים פרטניים</h4>
+                        <p class="body-text text-brown/70">אימון אישי בהתאמה מלאה</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="register" class="section-padding bg-brown text-beige">
+        <div class="max-w-4xl mx-auto text-center" data-cta>
+            <h2 class="display-large mb-12">התחילו את המסע שלכם</h2>
+            <p class="body-text mb-12 opacity-80">
+                אנחנו מזמינים אתכם לטייל באתר, להתרשם ממערכת השעות, וליצור קשר לקביעת שיעור ניסיון.
+            </p>
+            <button class="magnetic-btn" style="background: #D4A574; color: #2D2D2A;">
+                <span>הרשמו לשיעור היכרות</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-beige border-t border-brown/10 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="font-display text-3xl mb-4">יוגה לאיה</div>
+            <p class="body-text text-brown/60 mb-8">
+                רח' הביכורים 34, מרכז הכרמל, חיפה
+            </p>
+            <p class="label-text text-brown/40">להתראות ביוגה!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animations
+        gsap.from('[data-hero-label]', {
+            opacity: 0,
+            y: 30,
+            duration: 1.2,
+            ease: 'power3.out',
+            delay: 0.3
+        });
+
+        gsap.from('[data-hero-title]', {
+            opacity: 0,
+            y: 50,
+            duration: 1.4,
+            ease: 'power3.out',
+            delay: 0.6,
+            stagger: 0.1
+        });
+
+        gsap.from('[data-hero-btn]', {
+            opacity: 0,
+            y: 30,
+            duration: 1.2,
+            ease: 'power3.out',
+            delay: 1.2
+        });
+
+        // Quote reveal
+        gsap.from('[data-quote]', {
+            scrollTrigger: {
+                trigger: '[data-quote]',
+                start: 'top 80%',
+            },
+            opacity: 0,
+            x: -100,
+            duration: 1.4,
+            ease: 'power3.out'
+        });
+
+        // Philosophy grid
+        gsap.from('[data-philosophy-grid] > div', {
+            scrollTrigger: {
+                trigger: '[data-philosophy-grid]',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            y: 60,
+            duration: 1.2,
+            stagger: 0.3,
+            ease: 'power3.out'
+        });
+
+        // Styles title
+        gsap.from('[data-styles-title]', {
+            scrollTrigger: {
+                trigger: '[data-styles-title]',
+                start: 'top 80%',
+            },
+            opacity: 0,
+            scale: 0.8,
+            duration: 1.4,
+            ease: 'power3.out'
+        });
+
+        // Styles cards
+        gsap.from('[data-styles-cards] > div', {
+            scrollTrigger: {
+                trigger: '[data-styles-cards]',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            y: 80,
+            rotation: 2,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // Studio images
+        const imageReveals = document.querySelectorAll('.image-reveal');
+        imageReveals.forEach((reveal) => {
+            gsap.from(reveal.querySelector('img'), {
+                scrollTrigger: {
+                    trigger: reveal,
+                    start: 'top 80%',
+                    onEnter: () => reveal.classList.add('revealed')
+                },
+                scale: 1.3,
+                duration: 1.6,
+                ease: 'power3.out'
+            });
+        });
+
+        // Studio info
+        gsap.from('[data-studio-info]', {
+            scrollTrigger: {
+                trigger: '[data-studio-info]',
+                start: 'top 80%',
+            },
+            opacity: 0,
+            y: 60,
+            duration: 1.2,
+            ease: 'power3.out'
+        });
+
+        // Classes grid
+        gsap.from('[data-classes-grid] > div', {
+            scrollTrigger: {
+                trigger: '[data-classes-grid]',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            x: (index) => index === 0 ? -100 : 100,
+            duration: 1.4,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // CTA section
+        gsap.from('[data-cta] > *', {
+            scrollTrigger: {
+                trigger: '[data-cta]',
+                start: 'top 70%',
+            },
+            opacity: 0,
+            y: 40,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // Magnetic button effect
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.6,
+                    ease: 'power3.out'
+                });
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.6,
+                    ease: 'power3.out'
+                });
+            });
+            
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE', '_blank');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, {
+                        duration: 1.2,
+                        scrollTo: target,
+                        ease: 'power3.inOut'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

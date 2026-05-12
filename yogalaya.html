@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוגה לאיה - המרכז לויג'נאנה יוגה בחיפה | Yoga Laya Haifa</title>
+    <meta name="description" content="קורס יוגה בחיפה. ויג'נאנה יוגה, שאדו יוגה למתחילים ומתקדמים. 25+ שנות ניסיון. יוגה למתחילים, יוגה טיפולית, יוגה לילדים.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', 'Rubik', sans-serif;
+            background: #F5F5F0;
+            color: #2C1810;
+            overflow-x: hidden;
+        }
+
+        /* Typography System */
+        .display-text {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .body-text {
+            font-family: 'Heebo', sans-serif;
+            font-weight: 400;
+            line-height: 1.8;
+            font-size: 21px;
+        }
+
+        /* Hero Section */
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(44, 24, 16, 0.85) 0%, rgba(107, 125, 92, 0.75) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: #F5F5F0;
+            text-align: center;
+            padding: 0 5%;
+            max-width: 1400px;
+        }
+
+        /* Breath Bar */
+        .breath-bar {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 40vh;
+            background: rgba(107, 125, 92, 0.2);
+            z-index: 1000;
+            border-radius: 2px;
+        }
+
+        .breath-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #6B7D5C;
+            border-radius: 2px;
+            transition: height 0.1s ease-out;
+        }
+
+        /* Scroll Sections */
+        .section-spacer {
+            height: 120px;
+        }
+
+        /* Parallax */
+        .parallax-slow {
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            display: inline-block;
+            padding: 20px 48px;
+            background: #2D3E50;
+            color: #F5F5F0;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            font-size: 21px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(45, 62, 80, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(45, 62, 80, 0.5);
+        }
+
+        /* Split Screen */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .split-image {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .split-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Pull Quote */
+        .pull-quote {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 300;
+            font-size: clamp(48px, 8vw, 120px);
+            line-height: 1.2;
+            color: #2C1810;
+            text-align: center;
+            padding: 15vh 10%;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            background: #25D366;
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Stats Counter */
+        .stat-number {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 900;
+            font-size: clamp(64px, 10vw, 140px);
+            color: #6B7D5C;
+            line-height: 1;
+        }
+
+        /* Navigation */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(245, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-logo {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            color: #2C1810;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-family: 'Heebo', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #2C1810;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6B7D5C;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 48px !important;
+            }
+            
+            .split-section {
+                grid-template-columns: 1fr;
+            }
+
+            .split-image {
+                position: relative;
+                height: 50vh;
+            }
+
+            .breath-bar {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .body-text {
+                font-size: 18px;
+            }
+
+            .section-spacer {
+                height: 60px;
+            }
+
+            .whatsapp-float {
+                left: 20px;
+                bottom: 20px;
+                width: 56px;
+                height: 56px;
+                font-size: 28px;
+            }
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grid Gallery */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 5%;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2C1810;
+            color: #E8DDD0;
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #D4C5B9;
+        }
+
+        .footer-section p, .footer-section a {
+            font-family: 'Heebo', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #E8DDD0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-section a:hover {
+            color: #6B7D5C;
+        }
+
+        /* Accent Elements */
+        .accent-saffron {
+            color: #D4843D;
+        }
+
+        .accent-olive {
+            color: #6B7D5C;
+        }
+
+        .bg-olive {
+            background: #6B7D5C;
+        }
+
+        .bg-mist {
+            background: #F5F5F0;
+        }
+
+        .bg-stone {
+            background: #E8DDD0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-header" id="mainNav">
+        <a href="#" class="nav-logo">יוגה לאיה</a>
+        <div class="nav-links">
+            <a href="#about">אודות</a>
+            <a href="#classes">שיעורים</a>
+            <a href="#studio">הסטודיו</a>
+            <a href="#contact">צור קשר</a>
+        </div>
+    </nav>
+
+    <!-- Breath Bar (Desktop Only) -->
+    <div class="breath-bar">
+        <div class="breath-progress" id="breathProgress"></div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/972" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero-container">
+        <img src="https://yogalaya.co.il/wp-content/uploads/2025/03/DSC_0229-MOTION-1.gif" alt="Yoga Practice" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="display-text" style="font-size: clamp(48px, 10vw, 180px); margin-bottom: 40px;">
+                מהמרוץ הבלתי פוסק<br>אל השקט שבתוכך
+            </h1>
+            <p class="body-text" style="font-size: clamp(21px, 3vw, 32px); margin-bottom: 60px; color: #E8DDD0; font-weight: 300;">
+                נשימה אחת. רגע אחד. מסע של חיים.
+            </p>
+            <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-btn" target="_blank">
+                הרשמו לשיעור היכרות
+            </a>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Pull Quote Section -->
+    <section class="pull-quote fade-in">
+        "יוגה היא הגבלת תנודות התודעה…<br>
+        <span class="accent-olive">אימון זה מכה שורש</span><br>
+        כשמבוצע כראוי, בהתמדה ולאורך זמן"
+        <div style="font-size: 24px; font-weight: 600; margin-top: 40px; color: #6B7D5C;">
+            — יוגה סוטרות של פטאנג'לי
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Philosophy Section (Split Screen) -->
+    <section class="split-section" id="about">
+        <div class="split-image parallax-slow">
+            <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240913_091121-1024x577.jpg" alt="Yoga Studio Haifa">
+        </div>
+        <div style="padding: 10% 8%;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 40px;">
+                מהי יוגה?
+            </h2>
+            <div class="body-text">
+                <p style="margin-bottom: 32px;">
+                    תרגול יוגה משלב פעילות גופנית לצד חקירת ואימון התודעה. תרגול קבוע ביוגה מסייע בהרגעת הגוף והנפש ולכן היא מומלצת מאוד במיוחד לאלה מאתנו שחשים עצמם במרוץ בלתי פוסק בין העבודה, הבית, המטלות ושגרת היום יום.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    מקור המילה יוגה בסנסקריט ומשמעותה היא "איחוד", כלומר היוגה היא דרך חיים שבאמצעותה יכול האדם למצוא את החיבור שלו עם הרוח ובעזרת כך ללמוד לחיות את חייו מתוך רוגע ואיזון פנימי.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    היוגה התפתחה בהודו כבר לפני אלפי שנה. כבר אז האנשים חיפשו דרך להיות מאוזנים, רגועים, בריאים ומאושרים יותר. ביוגה ישנם זרמים שונים המגלמים שיטות אימון שונות ששמות דגש על חלקים שונים בתוכינו.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Hatha Yoga Section -->
+    <section style="padding: 10% 5%; background: #E8DDD0;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 60px; text-align: center;">
+                המוכרת ביותר: <span class="accent-olive">HATHA YOGA</span>
+            </h2>
+            <div class="body-text" style="max-width: 900px; margin: 0 auto;">
+                <p style="margin-bottom: 32px;">
+                    זו האסכולה שמלמדת תרגול בעזרת הגוף, גם ככלי לבריאות, חיוניות ואריכות ימים, וגם ככלי להשפעה ישירה על התודעה שלנו- איזון פנימי, התפתחות רוחנית והעצמת האיכויות הפנימיות שלנו.
+                </p>
+                
+                <div style="margin: 60px 0;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 32px; margin-bottom: 32px; color: #2C1810;">
+                        הכלים של הדרך הזו:
+                    </h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 20px; padding-right: 40px; position: relative;">
+                            <span style="position: absolute; right: 0; top: 0; font-size: 24px; color: #6B7D5C;">●</span>
+                            <strong>ASANA</strong> – תנוחות גוף ותנועה
+                        </li>
+                        <li style="margin-bottom: 20px; padding-right: 40px; position: relative;">
+                            <span style="position: absolute; right: 0; top: 0; font-size: 24px; color: #6B7D5C;">●</span>
+                            <strong>Pranayama</strong> – תרגילי נשימה
+                        </li>
+                        <li style="margin-bottom: 20px; padding-right: 40px; position: relative;">
+                            <span style="position: absolute; right: 0; top: 0; font-size: 24px; color: #6B7D5C;">●</span>
+                            <strong>מדיטציה</strong>
+                        </li>
+                        <li style="margin-bottom: 20px; padding-right: 40px; position: relative;">
+                            <span style="position: absolute; right: 0; top: 0; font-size: 24px; color: #6B7D5C;">●</span>
+                            <strong>לימוד עצמי</strong> – לימוד פילוסופיה וחקירה פנימית
+                        </li>
+                    </ul>
+                </div>
+
+                <p style="margin-bottom: 32px;">
+                    כל שיטת יוגה שבה פורסים מזרון, עושים תרגול עם הגוף, נשימה ומדיטציה היא HATHA YOGA.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Yoga Styles Explained -->
+    <section style="padding: 10% 5%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 60px; text-align: center;">
+                אז מה זה כל השיטות השונות?
+            </h2>
+            <div class="body-text" style="max-width: 900px; margin: 0 auto;">
+                <p style="margin-bottom: 32px;">
+                    אשטנגה, איינגר, ויניאסה, ויג'נאנה, שאדו יוגה, שיואננדה ועוד ועוד ועוד… (הן צצות כפטריות אחרי הגשם בשנים האחרונות..)
+                </p>
+                <p style="margin-bottom: 32px;">
+                    במאה האחרונה, כשהיוגה פוגשת מערב, האנשים המערביים, שרגילים לקטלג ולקרוא לדברים בשמות – בעצם למתג, קוראים למה שלמדו כיוגה בשמות שונים על שמות המורים שמהם למדו או במושגים שונים מהפילוסופיה היוגית. אכן כל מורה מלמד באופן קצת שונה את מה שהוא חווה כיוגה, וכך היה מאז ומעולם. אך רק ב50 שנה האחרונות הרגישו צורך לקרוא לזה אסכולות שונות..
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Personal Journey -->
+    <section class="split-section">
+        <div style="padding: 10% 8%;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 40px;">
+                <span class="accent-saffron">איזו יוגה</span><br>אנחנו עושים?
+            </h2>
+            <div class="body-text">
+                <p style="margin-bottom: 32px;">
+                    הייתי אומרת שאני מלמדת HATHA YOGA בהשראת המורים היקרים שלי. התחלתי לתרגל בגיל 15 ומאז זכיתי ללמוד ולהתאמן תחת מורים מדהימים ושונים מאוד. מכולם למדתי והם עיצבו את התפיסה שלי את היוגה והאימון.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    במשך שנים רבות למדתי עם אורית סן גופטה- המייסדת של ויג'נאנה יוגה, והוכשרתי כמורה לויג'נאנה יוגה. א"כ החיים הובילו אותי ללמוד שנים ארוכות עם דודי מלכא, שמלמד שאדו יוגה, ויחד עם תרגול של שנים במדיטצית ויפאסנה, אני חושבת שהאימון וההוראה שלי הן בהשראת המורים וה"זרמים" האלה.
+                </p>
+            </div>
+        </div>
+        <div class="split-image parallax-slow">
+            <img src="https://yogalaya.co.il/wp-content/uploads/2025/02/20240526_092954-1024x577.jpg" alt="Yoga Practice Details">
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Stats Section -->
+    <section style="padding: 15% 5%; background: #2D3E50; color: #F5F5F0; text-align: center;">
+        <div class="stat-number" style="margin-bottom: 20px;">25+</div>
+        <p class="body-text" style="font-size: 32px; color: #D4C5B9;">שנות הוראה בחיפה</p>
+        <div style="margin-top: 80px;">
+            <p class="body-text" style="max-width: 800px; margin: 0 auto; font-size: 24px; color: #E8DDD0;">
+                מה שמייחד את היוגה על פני אימוני כושר או כל פעילות גופנית אחרת, זה שהיוגה איננה תחרותית או הישגית. אנו מתאמנים מתוך התבוננות פנימה וההתייחסות בשיעורים ייחודית לכל אחד.
+            </p>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Classes Section -->
+    <section id="classes" style="padding: 10% 5%;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 60px; text-align: center;">
+                מחפשים קורס יוגה בחיפה?
+            </h2>
+            <div class="body-text" style="max-width: 900px; margin: 0 auto 80px;">
+                <p style="margin-bottom: 32px; text-align: center;">
+                    במרכז יוגה לאיה שבחיפה מתקיימים מגוון שיעורי יוגה בסגנון ויג'נאנה יוגה, שאדו יוגה, ויניאסה יוגה לכל הרמות החל <strong>ממתחילים</strong> לגמרי ועד <strong>קורסי העמקה למתרגלי יוגה ותיקים</strong> ו<strong>מורים ליוגה</strong>.
+                </p>
+                <p style="margin-bottom: 32px; text-align: center;">
+                    ישנם שיעורים יותר עדינים ושיעורים יותר דינאמיים. כל אחד יוכל למצוא את השיעור, השעה והמורה המתאימים לו להתאמן ביוגה.
+                </p>
+            </div>
+
+            <!-- Class Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px;">
+                <div style="background: #E8DDD0; padding: 48px 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 32px; margin-bottom: 24px; color: #2C1810;">
+                        יוגה לילדים
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 32px;">
+                        שיעורים מותאמים לגילאים שונים, משלבים משחק, תנועה ומודעות לגוף.
+                    </p>
+                    <a href="#contact" style="color: #6B7D5C; font-weight: 600; text-decoration: none; font-size: 18px; display: inline-block; border-bottom: 2px solid #6B7D5C;">
+                        למידע נוסף ←
+                    </a>
+                </div>
+
+                <div style="background: #E8DDD0; padding: 48px 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 32px; margin-bottom: 24px; color: #2C1810;">
+                        יוגה לתינוקות ואמהות
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 32px;">
+                        חיזוק הקשר בין אם לתינוק דרך תנועה ונשימה משותפת.
+                    </p>
+                    <a href="#contact" style="color: #6B7D5C; font-weight: 600; text-decoration: none; font-size: 18px; display: inline-block; border-bottom: 2px solid #6B7D5C;">
+                        למידע נוסף ←
+                    </a>
+                </div>
+
+                <div style="background: #E8DDD0; padding: 48px 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 32px; margin-bottom: 24px; color: #2C1810;">
+                        יוגה טיפולית
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 32px;">
+                        טיפול אישי המותאם לצרכים הספציפיים של כל תלמיד.
+                    </p>
+                    <a href="#contact" style="color: #6B7D5C; font-weight: 600; text-decoration: none; font-size: 18px; display: inline-block; border-bottom: 2px solid #6B7D5C;">
+                        למידע נוסף ←
+                    </a>
+                </div>
+            </div>
+
+            <div class="body-text" style="max-width: 900px; margin: 0 auto;">
+                <p style="margin-bottom: 32px;">
+                    רבים אומרים כי אין להם זמן לאימון גופני. במיוחד לאותם אנשים כדאי לתרגל יוגה: התרגול נעשה באווירה שקטה ונעימה המעודדת שחרור מתחים. שיעורי ויג'נאנה יוגה בחיפה מתקיימים לאורך כל השבוע בשעות שונות כדי שתוכלו לבחור את היום והשעה המתאימים לכם במהלך השבוע ולשלב את האימון בתוך שגרת חייכם העמוסה.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    לבעלי שגרה עמוסה במיוחד מתקיימים שיעורי יוגה פרטניים, המותאמים לצרכיו האישיים של התלמיד.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 80px;">
+                <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-btn" target="_blank">
+                    לוח הזמנים המלא
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Studio Section -->
+    <section id="studio" style="padding: 10% 5%; background: #E8DDD0;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="display-text" style="font-size: clamp(48px, 6vw, 80px); margin-bottom: 60px; text-align: center;">
+                הסטודיו שלנו
+            </h2>
+            <div class="body-text" style="max-width: 900px; margin: 0 auto 60px;">
+                <p style="margin-bottom: 32px;">
+                    סטודיו הבית שלנו בחיפה נעים מאוד, עם רצפת עץ אמיתית ושפע של חניה חינמית בצמוד לסטודיו. הן ברחוב והן בחניון של בריכת מכבי הצמוד.
+                </p>
+                <p style="margin-bottom: 32px; font-weight: 600; color: #2C1810;">
+                    ממוקם ברח' הביכורים 34 במרכז הכרמל שבחיפה.
+                </p>
+                <p style="margin-bottom: 32px;">
+                    כמו כן מתקיימים שיעורי ויג'נאנה יוגה' ויניאסה יוגה ושדו יוגה בכפר האומנים עין הוד ובקיבוץ בית אורן שבחוף הכרמל.
+                </p>
+            </div>
+
+            <!-- Location Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;">
+                <div style="background: white; padding: 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 28px; margin-bottom: 16px; color: #6B7D5C;">
+                        חיפה - הכרמל
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 16px;">
+                        רח' הביכורים 34<br>
+                        חניה חינמית
+                    </p>
+                    <p style="font-size: 16px; color: #6B7D5C; font-weight: 600;">
+                        הסטודיו הראשי
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 28px; margin-bottom: 16px; color: #6B7D5C;">
+                        עין הוד
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 16px;">
+                        כפר האומנים
+                    </p>
+                    <p style="font-size: 16px; color: #6B7D5C; font-weight: 600;">
+                        שיעורים שבועיים
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 2px;">
+                    <h3 style="font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 28px; margin-bottom: 16px; color: #6B7D5C;">
+                        בית אורן
+                    </h3>
+                    <p class="body-text" style="font-size: 18px; margin-bottom: 16px;">
+                        חוף הכרמל
+                    </p>
+                    <p style="font-size: 16px; color: #6B7D5C; font-weight: 600;">
+                        שיעורים שבועיים
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- Final CTA Section -->
+    <section style="padding: 15% 5%; background: #2C1810; color: #F5F5F0; text-align: center;">
+        <h2 class="display-text" style="font-size: clamp(48px, 8vw, 120px); margin-bottom: 40px; color: #E8DDD0;">
+            מוכנים להתחיל?
+        </h2>
+        <p class="body-text" style="font-size: 28px; margin-bottom: 60px; color: #D4C5B9; max-width: 800px; margin-left: auto; margin-right: auto;">
+            המזרון שלכם מחכה.<br>
+            השיעור הראשון - בואו כמו שאתם.
+        </p>
+        <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" class="cta-btn" target="_blank" style="background: #6B7D5C; font-size: 24px; padding: 24px 64px;">
+            הרשמו עכשיו לשיעור היכרות
+        </a>
+        <p style="margin-top: 40px; font-size: 18px; color: #D4C5B9;">
+            אין צורך בהרשמה מוקדמת לשיעור ניסיון
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>יוגה לאיה</h3>
+                <p>המרכז לויג'נאנה יוגה בחיפה<br>25+ שנות הוראה</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>צור קשר</h3>
+                <a href="tel:+972">טלפון: לפרטים</a>
+                <a href="https://wa.me/972" target="_blank">WhatsApp</a>
+                <a href="mailto:info@yogalaya.co.il">info@yogalaya.co.il</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>מיקום</h3>
+                <p>רח' הביכורים 34<br>מרכז הכרמל, חיפה<br>חניה חינמית</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>קישורים</h3>
+                <a href="#about">אודות</a>
+                <a href="#classes">שיעורים</a>
+                <a href="#studio">הסטודיו</a>
+                <a href="https://bqjzg6h0.web.arboxapp.com/group?whitelabel=Arbox&lang=he&location=19381&referrer=SITE" target="_blank">לוח זמנים</a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; padding-top: 40px; border-top: 1px solid rgba(232, 221, 208, 0.2); font-size: 14px;">
+            <p>© 2025 יוגה לאיה. כל הזכויות שמורות.</p>
+            <p style="margin-top: 20px; font-style: italic;">
+                "להתראות ביוגה!"
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Progress (Breath Bar)
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrolled = window.scrollY;
+            const progress = (scrolled / documentHeight) * 100;
+            
+            const breathProgress = document.getElementById('breathProgress');
+            if (breathProgress) {
+                breathProgress.style.height = progress + '%';
+            }
+        });
+
+        // Hide/Show Navigation on Scroll
+        let lastScrollTop = 0;
+        const nav = document.getElementById('mainNav');
+        
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Fade In on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(el => fadeInObserver.observe(el));
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const parallaxElements = document.querySelectorAll('.parallax-slow');
+            parallaxElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.3;
+                
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.style.transform = `translateY(${rate}px)`;
+                }
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
