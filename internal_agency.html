@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internal Agency | CRM & Prospecting</title>
+    <title>Internal Agency | CRM & Prospecting Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'agency-black': '#050505',
-                        'agency-gold': '#D4AF37',
-                        'agency-gray': '#121212',
+                        'agency-black': '#040406',
+                        'agency-dark': '#0B0B0F',
+                        'agency-gray': '#121218',
                         'accent-blue': '#3B82F6',
-                        'card-bg': '#1A1A1A'
+                        'accent-cyan': '#06B6D4',
+                        'accent-purple': '#8B5CF6',
+                        'card-bg': 'rgba(18, 18, 24, 0.65)'
                     },
                     fontFamily: {
-                        'display': ['Syne', 'sans-serif'],
-                        'body': ['Inter', 'sans-serif']
+                        'display': ['Outfit', 'sans-serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif']
                     }
                 }
             }
@@ -29,15 +31,31 @@
     </script>
     <style>
         body {
-            background-color: #050505;
+            background-color: #040406;
             color: #ffffff;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
-        .glass {
+        .glass-panel {
+            background: rgba(18, 18, 24, 0.65);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .glass-card {
             background: rgba(255, 255, 255, 0.02);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.05);
+            transform: translateY(-2px);
         }
         .prospect-row {
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,210 +63,761 @@
         }
         .prospect-row:hover {
             background: rgba(255, 255, 255, 0.03);
-            transform: translateX(10px);
-            border-bottom-color: rgba(59, 130, 246, 0.3);
+            border-bottom-color: rgba(59, 130, 246, 0.2);
         }
-        .detail-popover {
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-            transform: translateY(10px);
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-        .prospect-row:hover .detail-popover {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.01);
         }
-        .status-badge {
-            padding: 2px 10px;
-            border-radius: 99px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
         }
-        .status-open { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
-        .status-contacted { background: rgba(245, 158, 11, 0.1); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.2); }
-        .status-closed { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); }
-        
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
-        
-        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.5);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: loading-shimmer 1.5s infinite;
+        }
+        @keyframes loading-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .pulse-glow {
+            animation: pulse-glow-ani 2.5s infinite ease-in-out;
+        }
+        @keyframes pulse-glow-ani {
+            0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
+        }
+        .btn-tab {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-tab.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3B82F6;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen bg-agency-black overflow-y-scroll custom-scroll">
+
+    <!-- Glowing Background Blob -->
+    <div class="fixed top-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-accent-blue/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] bg-accent-purple/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
     <!-- Header -->
-    <header class="p-6 border-b border-white/5 flex justify-between items-center sticky top-0 z-50 glass">
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/5 px-8 py-5 flex justify-between items-center">
         <div class="flex items-center gap-4">
-            <div class="w-10 h-10 bg-accent-blue rounded-lg flex items-center justify-center font-black text-xl">A</div>
+            <div class="w-11 h-11 bg-gradient-to-tr from-accent-blue via-accent-cyan to-accent-purple rounded-xl flex items-center justify-center font-display font-black text-2xl shadow-lg shadow-blue-500/20">A</div>
             <div>
-                <h1 class="font-display text-xl font-black tracking-tighter uppercase">Agency <span class="text-accent-blue">Internal</span></h1>
-                <p class="text-white/30 text-[10px] uppercase font-bold tracking-[0.2em]">Crm & Prospecting</p>
+                <h1 class="font-display text-2xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60">Creative Agency <span class="text-accent-blue">Studio</span></h1>
+                <p class="text-white/40 text-[10px] uppercase font-black tracking-[0.25em] font-display">Sales Prospecting & Live Redesigner CRM</p>
             </div>
         </div>
-        <div class="flex gap-3">
-            <button onclick="window.location.reload()" class="hover:bg-white/5 p-2 rounded-lg transition-all">
-                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        <div class="flex items-center gap-4">
+            <button onclick="fetchProspects()" class="hover:bg-white/5 p-3 rounded-xl border border-white/5 transition-all text-white/60 hover:text-white" title="Force Refresh">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
             </button>
-            <button class="bg-accent-blue hover:bg-blue-600 px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-500/20">NEW CRAWL</button>
+            <button onclick="openAddProspectModal()" class="bg-accent-blue hover:bg-blue-600 border border-blue-400/20 text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-xl shadow-blue-500/10 hover:shadow-blue-500/20 tracking-wider font-display uppercase">Add Prospects</button>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto py-10 px-6">
-        <!-- Dashboard Stats -->
-        <div class="grid grid-cols-4 gap-4 mb-10">
-            <div class="glass p-4 rounded-xl">
-                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Prospects</p>
-                <p id="total-prospects" class="text-2xl font-display font-bold">0</p>
+    <main class="relative z-10 max-w-7xl mx-auto py-10 px-8">
+        
+        <!-- Dashboard Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accent-blue/5 rounded-full blur-3xl group-hover:bg-accent-blue/10 transition-all"></div>
+                <p class="text-white/30 text-[11px] uppercase font-black tracking-widest mb-1">Total Prospects</p>
+                <div class="flex items-baseline gap-2">
+                    <p id="stat-total" class="text-4xl font-display font-extrabold tracking-tight">0</p>
+                </div>
             </div>
-            <div class="glass p-4 rounded-xl">
-                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Open</p>
-                <p id="open-prospects" class="text-2xl font-display font-bold text-accent-blue">0</p>
+            
+            <div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/5 rounded-full blur-3xl group-hover:bg-accent-cyan/10 transition-all"></div>
+                <p class="text-white/30 text-[11px] uppercase font-black tracking-widest mb-1">Redesigns Completed</p>
+                <div class="flex items-baseline gap-2">
+                    <p id="stat-completed" class="text-4xl font-display font-extrabold tracking-tight text-accent-cyan">0</p>
+                </div>
             </div>
-            <div class="glass p-4 rounded-xl">
-                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Contacted</p>
-                <p id="contacted-prospects" class="text-2xl font-display font-bold text-yellow-500">0</p>
+
+            <div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accent-purple/5 rounded-full blur-3xl group-hover:bg-accent-purple/10 transition-all"></div>
+                <p class="text-white/30 text-[11px] uppercase font-black tracking-widest mb-1">Pipeline In-Flight</p>
+                <div class="flex items-baseline gap-2">
+                    <p id="stat-processing" class="text-4xl font-display font-extrabold tracking-tight text-accent-purple">0</p>
+                </div>
             </div>
-            <div class="glass p-4 rounded-xl">
-                <p class="text-white/20 text-[10px] uppercase font-black mb-1">Conv.</p>
-                <p class="text-2xl font-display font-bold text-green-500">24%</p>
+
+            <div class="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-full blur-3xl group-hover:bg-red-500/10 transition-all"></div>
+                <p class="text-white/30 text-[11px] uppercase font-black tracking-widest mb-1">Process Errors</p>
+                <div class="flex items-baseline gap-2">
+                    <p id="stat-errors" class="text-4xl font-display font-extrabold tracking-tight text-red-400">0</p>
+                </div>
             </div>
         </div>
 
-        <!-- List Header -->
-        <div class="flex items-center px-6 py-3 text-[10px] font-black uppercase text-white/30 tracking-widest border-b border-white/5">
-            <div class="w-12">Img</div>
-            <div class="flex-1 px-4">Domain / URL</div>
-            <div class="w-32">Status</div>
-            <div class="w-40 text-right">Last Analyzed</div>
-        </div>
+        <!-- CRM Container -->
+        <div class="glass-panel rounded-3xl overflow-hidden border border-white/5">
+            
+            <!-- Tab Switcher and Controls -->
+            <div class="px-8 py-6 border-b border-white/5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white/[0.01]">
+                <div class="flex p-1 bg-black/40 rounded-xl border border-white/5 w-fit">
+                    <button onclick="switchTab('processed')" id="tab-processed" class="btn-tab px-6 py-2.5 rounded-lg text-xs font-bold tracking-wide uppercase font-display border border-transparent active flex items-center gap-2">
+                        <span>Processed Websites</span>
+                        <span id="badge-processed" class="px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-white/50">0</span>
+                    </button>
+                    <button onclick="switchTab('favorites')" id="tab-favorites" class="btn-tab px-6 py-2.5 rounded-lg text-xs font-bold tracking-wide uppercase font-display border border-transparent flex items-center gap-2">
+                        <span>Final Sites</span>
+                        <span id="badge-favorites" class="px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-white/50">0</span>
+                    </button>
+                    <button onclick="switchTab('pending')" id="tab-pending" class="btn-tab px-6 py-2.5 rounded-lg text-xs font-bold tracking-wide uppercase font-display border border-transparent flex items-center gap-2">
+                        <span>Pending Ingestion & Crawl</span>
+                        <span id="badge-pending" class="px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-white/50">0</span>
+                    </button>
+                </div>
+                
+                <!-- Search bar -->
+                <div class="relative max-w-xs">
+                    <input type="text" id="search-input" oninput="filterList()" placeholder="Search domain..." class="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/20 focus:outline-none focus:border-accent-blue/50 w-64 transition-all">
+                </div>
+            </div>
 
-        <!-- Prospect List -->
-        <div id="prospect-list" class="divide-y divide-white/5">
-            <div class="py-20 text-center opacity-20 text-sm italic">Initializing list...</div>
+            <!-- List Grid View -->
+            <div class="overflow-x-auto custom-scroll">
+                <div class="min-w-[1000px]">
+                    <!-- Table Header -->
+                    <div class="flex items-center px-8 py-4 text-[10px] font-black uppercase text-white/30 tracking-widest border-b border-white/5 bg-white/[0.005]">
+                        <div class="w-16">Preview</div>
+                        <div class="flex-1 px-6">Domain / URL</div>
+                        <div class="w-32">Platform</div>
+                        <div class="w-36">Process Status</div>
+                        <div class="w-48 text-right">Actions</div>
+                    </div>
+
+                    <!-- Table Rows Container -->
+                    <div id="prospect-list" class="divide-y divide-white/5">
+                        <!-- Shimmer loading initially -->
+                        <div class="py-20 flex flex-col items-center justify-center gap-4 text-white/20">
+                            <svg class="animate-spin w-8 h-8 text-accent-blue" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span class="text-xs uppercase tracking-widest font-display">Synchronizing dashboard...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
-    <!-- Detailed Modal -->
-    <div id="modal" class="fixed inset-0 z-[100] hidden">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
-        <div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-agency-gray border-l border-white/10 shadow-2xl p-10 overflow-y-auto">
-            <button onclick="closeModal()" class="absolute top-8 right-8 text-white/20 hover:text-white">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <!-- Modal: Add Prospect -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeAddProspectModal()"></div>
+        <div class="relative glass-panel rounded-3xl w-full max-w-lg overflow-hidden border border-white/10 shadow-2xl p-8 z-10">
+            <button onclick="closeAddProspectModal()" class="absolute top-6 right-6 text-white/35 hover:text-white transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <div id="modal-content"></div>
+            <div class="mb-6">
+                <h3 class="font-display text-xl font-bold tracking-tight text-white uppercase mb-1">Add New Prospects</h3>
+                <p class="text-white/40 text-[11px] leading-relaxed">Input website domains or full URLs. Separated by newlines for bulk scan.</p>
+            </div>
+            
+            <div class="space-y-6">
+                <textarea id="bulk-urls" placeholder="e.g.&#10;yogalaya.co.il&#10;https://printingparts3d.com&#10;lotemwinery.co.il" class="w-full h-44 bg-black/40 border border-white/10 rounded-2xl p-4 text-xs font-mono text-white placeholder-white/20 focus:outline-none focus:border-accent-blue/50 custom-scroll resize-none transition-all"></textarea>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-white/50 uppercase tracking-wider block">Designer Brain Reference URLs</label>
+                    <textarea id="reference-urls" placeholder="Optional inspiration URLs, one per line. The agent extracts composition, typography, palette, motion, and interaction specs without cloning them." class="w-full h-24 bg-black/40 border border-white/10 rounded-2xl p-4 text-xs font-mono text-white placeholder-white/20 focus:outline-none focus:border-accent-blue/50 custom-scroll resize-none transition-all"></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="closeAddProspectModal()" class="flex-1 border border-white/10 hover:bg-white/5 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Cancel</button>
+                    <button onclick="submitProspects()" class="flex-1 bg-accent-blue hover:bg-blue-600 border border-blue-400/20 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all">Add & Audit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Prospect Details Drawer -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden flex items-center justify-end">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDetailsModal()"></div>
+        <div class="relative h-full w-full max-w-2xl bg-agency-dark border-l border-white/10 shadow-2xl p-10 overflow-y-auto custom-scroll z-10">
+            <button onclick="closeDetailsModal()" class="absolute top-8 right-8 text-white/35 hover:text-white transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="details-content" class="space-y-10 pt-4">
+                <!-- Content gets dynamically populated -->
+            </div>
         </div>
     </div>
 
     <script>
+        let allProspects = [];
+        let currentTab = 'processed';
+
+        // Keep active polling interval
+        let pollInterval = null;
+
         async function fetchProspects() {
             try {
                 const response = await fetch('/api/prospects');
-                const data = await response.json();
-                renderProspects(data);
-                updateStats(data);
+                allProspects = await response.json();
+                
+                // Sort by timestamp desc
+                allProspects.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                updateStats();
+                renderList();
             } catch (error) {
-                console.error('Error:', error);
-                document.getElementById('prospect-list').innerHTML = `<div class="p-10 text-center text-red-500">Error connecting to API.</div>`;
+                console.error('Error fetching prospects:', error);
+                document.getElementById('prospect-list').innerHTML = `
+                    <div class="py-20 text-center text-red-400 text-xs uppercase tracking-widest font-display font-bold">
+                        ❌ Connection Failed. Make sure the Flask server is running on port 5001.
+                    </div>
+                `;
             }
         }
 
-        function updateStats(data) {
-            document.getElementById('total-prospects').innerText = data.length;
-            document.getElementById('open-prospects').innerText = data.filter(p => p.status === 'open').length;
-            document.getElementById('contacted-prospects').innerText = data.filter(p => p.status === 'contacted').length;
+        function updateStats() {
+            // Count tabs
+            const processedCount = allProspects.filter(p => {
+                const s = (p.status || '').toLowerCase();
+                return s === 'completed' || s === 'open' || s === 'contacted';
+            }).length;
+
+            const pendingCount = allProspects.filter(p => {
+                const s = (p.status || '').toLowerCase();
+                return s === 'pending' || s === 'processing' || s === 'error';
+            }).length;
+
+            const favoritesCount = allProspects.filter(p => p.favorite).length;
+
+            const processingCount = allProspects.filter(p => (p.status || '').toLowerCase() === 'processing').length;
+            const errorCount = allProspects.filter(p => (p.status || '').toLowerCase() === 'error').length;
+
+            document.getElementById('stat-total').innerText = allProspects.length;
+            document.getElementById('stat-completed').innerText = processedCount;
+            document.getElementById('stat-processing').innerText = processingCount;
+            document.getElementById('stat-errors').innerText = errorCount;
+
+            document.getElementById('badge-processed').innerText = processedCount;
+            document.getElementById('badge-pending').innerText = pendingCount;
+            document.getElementById('badge-favorites').innerText = favoritesCount;
         }
 
-        function renderProspects(data) {
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-processed').classList.remove('active');
+            document.getElementById('tab-pending').classList.remove('active');
+            document.getElementById('tab-favorites').classList.remove('active');
+
+            if (tab === 'processed') {
+                document.getElementById('tab-processed').classList.add('active');
+            } else if (tab === 'pending') {
+                document.getElementById('tab-pending').classList.add('active');
+            } else if (tab === 'favorites') {
+                document.getElementById('tab-favorites').classList.add('active');
+            }
+            renderList();
+        }
+
+        function renderList() {
             const list = document.getElementById('prospect-list');
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+
+            let filtered = allProspects.filter(p => {
+                const s = (p.status || '').toLowerCase();
+                const matchesSearch = p.id.toLowerCase().includes(search) || p.url.toLowerCase().includes(search);
+                
+                if (!matchesSearch) return false;
+
+                if (currentTab === 'processed') {
+                    return s === 'completed' || s === 'open' || s === 'contacted';
+                } else if (currentTab === 'favorites') {
+                    return p.favorite;
+                } else {
+                    return s === 'pending' || s === 'processing' || s === 'error';
+                }
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="py-24 text-center opacity-30 text-xs uppercase tracking-widest font-display font-medium">
+                        No prospects found in this tab
+                    </div>
+                `;
+                return;
+            }
+
             list.innerHTML = '';
 
-            data.forEach(p => {
+            filtered.forEach(p => {
                 const row = document.createElement('div');
-                row.className = 'prospect-row relative flex items-center p-4 cursor-pointer group';
+                row.className = 'prospect-row relative flex items-center px-8 py-5 cursor-pointer group hover:bg-white/[0.015] border-b border-white/5';
                 row.onclick = () => openDetails(p.id);
+
+                const status = (p.status || 'pending').toLowerCase();
+                const isProcessing = status === 'processing';
+                const isError = status === 'error';
                 
+                // Helper to resolve Redesign URL
+                const hasRedesign = p.redesign_url || p.redesign_file;
+                let finalLink = '#';
+                if (p.redesign_url && !p.redesign_url.startsWith('file://')) {
+                    finalLink = p.redesign_url;
+                } else if (p.redesign_file) {
+                    finalLink = `/${p.redesign_file}`;
+                } else if (p.id) {
+                    finalLink = `/${p.id.split('.')[0]}.html`;
+                }
+
+                // Render CMS Badge nicely
+                let cmsBadge = '<span class="px-2 py-0.5 rounded border border-white/10 text-[9px] uppercase tracking-wider text-white/50 font-display">Unknown</span>';
+                if (p.cms) {
+                    const cmsName = p.cms.toLowerCase();
+                    if (cmsName.includes('wordpress')) {
+                        cmsBadge = '<span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[9px] uppercase tracking-wider text-emerald-400 font-display font-semibold">WordPress</span>';
+                    } else if (cmsName.includes('shopify')) {
+                        cmsBadge = '<span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-[9px] uppercase tracking-wider text-cyan-400 font-display font-semibold">Shopify</span>';
+                    } else if (cmsName.includes('wix')) {
+                        cmsBadge = '<span class="px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-[9px] uppercase tracking-wider text-violet-400 font-display font-semibold">Wix</span>';
+                    } else if (cmsName.includes('squarespace')) {
+                        cmsBadge = '<span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-[9px] uppercase tracking-wider text-amber-400 font-display font-semibold">Squarespace</span>';
+                    } else {
+                        cmsBadge = `<span class="px-2 py-0.5 rounded border border-white/20 text-[9px] uppercase tracking-wider text-white/70 font-display">${p.cms}</span>`;
+                    }
+                }
+
+                let statusColContent = '';
+                if (isProcessing) {
+                    const stepName = (p.current_step || 'DESIGNING').toUpperCase();
+                    const percent = p.progress_percentage || 5;
+                    statusColContent = `
+                        <div class="flex flex-col gap-1.5 w-32">
+                            <div class="flex justify-between items-center text-[9px] font-bold text-accent-blue uppercase tracking-wider font-display">
+                                <span class="animate-pulse">${stepName}...</span>
+                                <span>${percent}%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class="shimmer h-full bg-gradient-to-r from-accent-blue to-accent-cyan rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    `;
+                } else if (isError) {
+                    statusColContent = `
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider font-display bg-red-500/10 text-red-400 border border-red-500/25" title="${p.error_message || 'Error occurred'}">
+                            Failed
+                        </span>
+                    `;
+                } else if (status === 'pending') {
+                    statusColContent = `
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider font-display bg-white/5 text-white/40 border border-white/10">
+                            Crawl Pending
+                        </span>
+                    `;
+                } else {
+                    // Processed states (completed, contacted, open)
+                    const statusClass = status === 'contacted' ? 'bg-amber-500/10 text-amber-400 border-amber-500/25' : 'bg-accent-blue/10 text-accent-blue border-accent-blue/25';
+                    statusColContent = `
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider font-display border ${statusClass}">
+                            ${status}
+                        </span>
+                    `;
+                }
+
+                let actionColContent = '';
+                if (currentTab === 'processed' || currentTab === 'favorites') {
+                    const isFav = p.favorite;
+                    const favText = isFav ? '★ Favorite' : '☆ Add to Favorites';
+                    const favClass = isFav 
+                        ? 'border-yellow-500/35 bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20' 
+                        : 'border-white/10 hover:border-yellow-500/30 hover:text-yellow-400 text-white/50';
+
+                    actionColContent = `
+                        <div class="flex items-center justify-end gap-2.5">
+                            <button onclick="event.stopPropagation(); toggleFavorite('${p.id}')" class="border px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider font-display transition-all ${favClass}">
+                                ${favText}
+                            </button>
+                            ${hasRedesign ? `
+                                <button onclick="event.stopPropagation(); window.open('${finalLink}', '_blank')" class="bg-white hover:bg-white/90 text-black px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider font-display transition-all shadow-md">
+                                    View Site
+                                </button>
+                            ` : ''}
+                            <button class="hover:bg-white/5 border border-white/10 px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider font-display text-white/70 hover:text-white transition-all">
+                                Audit
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    // Pending tab
+                    actionColContent = `
+                        <div class="flex items-center justify-end gap-2">
+                            ${isProcessing ? `
+                                <button onclick="event.stopPropagation(); cancelRedesign('${p.id}')" class="bg-red-500/10 hover:bg-red-500 border border-red-500/25 hover:text-white text-red-400 px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider font-display transition-all flex items-center gap-1.5">
+                                    <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    Stop Crawl
+                                </button>
+                            ` : `
+                                <button onclick="event.stopPropagation(); triggerRedesign('${p.id}')" class="bg-accent-blue hover:bg-blue-600 border border-blue-400/25 text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider font-display transition-all">
+                                    ${isError ? 'Retry Redesign' : 'Run Redesign'}
+                                </button>
+                            `}
+                        </div>
+                    `;
+                }
+
                 row.innerHTML = `
-                    <div class="w-12 h-12 rounded-lg overflow-hidden bg-white/5">
-                        <img src="${p.screenshot}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    <div class="w-16 h-12 rounded-lg overflow-hidden bg-white/5 border border-white/5 relative">
+                        <img src="${p.screenshot || 'https://via.placeholder.com/400x300?text=Pending+Crawl'}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" onerror="this.src='https://via.placeholder.com/400x300?text=Pending+Crawl'">
+                        ${isProcessing ? '<div class="absolute inset-0 bg-accent-blue/20 flex items-center justify-center animate-pulse"><div class="w-2.5 h-2.5 bg-accent-blue rounded-full pulse-glow"></div></div>' : ''}
                     </div>
                     <div class="flex-1 px-6">
-                        <h3 class="font-bold text-sm tracking-tight">${p.id}</h3>
-                        <p class="text-[10px] text-white/30 line-clamp-1">${p.url}</p>
+                        <h3 class="font-display font-extrabold text-sm tracking-tight text-white/90 group-hover:text-accent-blue transition-all flex items-center gap-2">
+                            <span>${p.id}</span>
+                            ${p.video_path ? `
+                                <svg class="w-3.5 h-3.5 text-accent-cyan" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"></path></svg>
+                            ` : ''}
+                        </h3>
+                        <p class="text-[10px] text-white/30 truncate max-w-md font-mono mt-0.5">${p.url}</p>
                     </div>
                     <div class="w-32">
-                        <span class="status-badge status-${p.status}">${p.status}</span>
+                        ${cmsBadge}
                     </div>
-                    <div class="w-40 text-right text-[10px] text-white/20 font-mono">
-                        ${new Date(p.timestamp).toLocaleDateString()}
+                    <div class="w-36">
+                        ${statusColContent}
                     </div>
-
-                    <!-- HOVER PREVIEW -->
-                    <div class="detail-popover absolute left-1/2 -top-24 -translate-x-1/2 w-80 glass p-4 rounded-xl z-10 shadow-2xl">
-                        <h4 class="text-[10px] font-black text-accent-blue uppercase mb-2">Analysis Preview</h4>
-                        <p class="text-[11px] text-white/70 italic leading-relaxed line-clamp-3">"${p.problems}"</p>
-                        <div class="mt-2 text-[9px] text-white/40 flex justify-between">
-                            <span>Click for full audit</span>
-                            <span>Redesign Ready →</span>
-                        </div>
+                    <div class="w-48 text-right">
+                        ${actionColContent}
                     </div>
                 `;
                 list.appendChild(row);
             });
         }
 
+        function filterList() {
+            renderList();
+        }
+
         async function openDetails(id) {
-            const response = await fetch('/api/prospects');
-            const data = await response.json();
-            const p = data.find(p => p.id === id);
+            const p = allProspects.find(p => p.id === id);
             if (!p) return;
 
-            const modal = document.getElementById('modal');
-            const content = document.getElementById('modal-content');
+            const modal = document.getElementById('details-modal');
+            const content = document.getElementById('details-content');
+
+            const status = (p.status || '').toLowerCase();
+            const hasRedesign = p.redesign_url || p.redesign_file;
             
+            // Resolve correct URL
+            let targetRedesignUrl = '#';
+            if (p.redesign_url && !p.redesign_url.startsWith('file://')) {
+                targetRedesignUrl = p.redesign_url;
+            } else if (p.redesign_file) {
+                targetRedesignUrl = `/${p.redesign_file}`;
+            } else if (p.id) {
+                targetRedesignUrl = `/${p.id.split('.')[0]}.html`;
+            }
+
             content.innerHTML = `
-                <div class="mb-10">
-                    <span class="status-badge status-${p.status} mb-4 inline-block">${p.status}</span>
-                    <h1 class="text-3xl font-display font-black tracking-tighter uppercase mb-2">${p.id}</h1>
-                    <a href="${p.url}" target="_blank" class="text-accent-blue text-xs hover:underline">${p.url}</a>
+                <div class="mb-4">
+                    <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider font-display border border-accent-blue/25 bg-accent-blue/10 text-accent-blue">
+                        ${status}
+                    </span>
+                    <h1 class="text-3xl font-display font-black tracking-tight text-white uppercase mt-3 mb-1">${p.id}</h1>
+                    <a href="${p.url}" target="_blank" class="text-accent-cyan text-xs font-mono hover:underline flex items-center gap-1">
+                        <span>${p.url}</span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
                 </div>
 
-                <div class="space-y-12">
-                    <section>
-                        <h2 class="text-white/20 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Old Site Style Guide</h2>
-                        <div class="bg-white/5 p-6 rounded-xl border border-white/5 text-xs text-white/60 leading-relaxed whitespace-pre-wrap">${p.current_style_guide || 'No data captured.'}</div>
-                    </section>
-
-                    <section>
-                        <h2 class="text-red-500/50 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Design Audit & Recommendations</h2>
-                        <div class="bg-red-500/5 p-6 rounded-xl border border-red-500/10 text-xs text-white/80 leading-relaxed whitespace-pre-wrap">${p.full_audit}</div>
-                    </section>
-                    
-                    <section>
-                        <h2 class="text-accent-blue/50 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Redesign Creative Brief</h2>
-                        <div class="bg-accent-blue/5 p-6 rounded-xl border border-accent-blue/10 text-xs text-white/80 leading-relaxed whitespace-pre-wrap">${p.full_brief}</div>
-                    </section>
-
-                    <div class="pt-8 flex gap-4">
-                        <a href="${p.id.split('.')[0]}.html" target="_blank" class="flex-1 bg-white text-black text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-accent-blue hover:text-white transition-all">View Redesign</a>
-                        <button class="flex-1 border border-white/10 text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/5 transition-all">Mark Contacted</button>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-xl border border-white/5">
+                        <span class="text-white/20 text-[9px] uppercase font-black tracking-widest block mb-1">Platform</span>
+                        <span class="text-xs font-bold text-white/95 uppercase">${p.cms || 'Not Detected'}</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border border-white/5">
+                        <span class="text-white/20 text-[9px] uppercase font-black tracking-widest block mb-1">Scrape Date</span>
+                        <span class="text-xs font-bold text-white/95">${new Date(p.timestamp).toLocaleDateString()}</span>
                     </div>
                 </div>
+
+                <!-- Old Site Style Guide -->
+                <section class="space-y-3">
+                    <h2 class="text-white/40 text-[10px] font-black uppercase tracking-[0.25em] font-display">Old Site Style Guide</h2>
+                    <div class="bg-black/35 p-5 rounded-2xl border border-white/5 text-xs text-white/70 leading-relaxed font-body whitespace-pre-wrap">${p.current_style_guide || 'Old styling details not audited yet.'}</div>
+                </section>
+
+                <!-- Design Audit -->
+                <section class="space-y-3">
+                    <h2 class="text-red-500/50 text-[10px] font-black uppercase tracking-[0.25em] font-display">Design Audit & Recommendations</h2>
+                    <div class="bg-red-500/[0.02] p-5 rounded-2xl border border-red-500/10 text-xs text-white/80 leading-relaxed font-body whitespace-pre-wrap">${p.full_audit || 'Audit report is generated during redesign node execution.'}</div>
+                </section>
+                
+                <!-- Creative Brief -->
+                <section class="space-y-3">
+                    <h2 class="text-accent-blue/50 text-[10px] font-black uppercase tracking-[0.25em] font-display">Redesign Creative Brief</h2>
+                    <div class="bg-accent-blue/[0.02] p-5 rounded-2xl border border-accent-blue/10 text-xs text-white/80 leading-relaxed font-body whitespace-pre-wrap">${p.full_brief || 'Brief will be populated after initial scrape & audit analysis completes.'}</div>
+                </section>
+
+                <!-- Designer Brain -->
+                <section class="space-y-3">
+                    <h2 class="text-accent-cyan/60 text-[10px] font-black uppercase tracking-[0.25em] font-display">Designer Brain Reference Spec</h2>
+                    <div class="bg-cyan-500/[0.02] p-5 rounded-2xl border border-cyan-400/10 text-xs text-white/80 leading-relaxed font-body whitespace-pre-wrap">${p.designer_brain || 'No reference URLs were supplied for this redesign yet.'}</div>
+                    ${p.designer_brain_file ? `<p class="text-[10px] text-white/35 font-mono">Saved: ${p.designer_brain_file}</p>` : ''}
+                </section>
+
+                <!-- TWEAK & RE-GENERATE CONTROL PANEL -->
+                <section class="border border-white/10 rounded-2xl p-6 bg-white/5 space-y-6">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        <h2 class="text-white text-xs font-black uppercase tracking-widest font-display">Tweak & Re-generate Redesign</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-white/50 uppercase tracking-wider block">Redesign Scope</label>
+                            <select id="tweak-mode" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs text-white/90 focus:outline-none focus:border-accent-blue/50">
+                                <option value="full">Full Custom Redesign (From Scratch)</option>
+                                <option value="local_sections">Regenerate Only Specific Sections</option>
+                                <option value="global_styles">Replace Colors, Fonts and Global Layout Style</option>
+                            </select>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-white/50 uppercase tracking-wider block">Custom Prompts / Instructions</label>
+                            <textarea id="tweak-instruction" placeholder="e.g. 'Make the hero layout split screen with text on the left', 'Use deep green colors instead of purple', 'Add a technological 3D printed element on the left side'" class="w-full h-24 bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-white/20 focus:outline-none focus:border-accent-blue/50 resize-none font-body transition-all"></textarea>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-white/50 uppercase tracking-wider block">Designer Brain Reference URLs</label>
+                            <textarea id="tweak-reference-urls" placeholder="Optional. Add inspiration URLs, one per line. Existing saved references are reused if this is empty." class="w-full h-24 bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-white/20 focus:outline-none focus:border-accent-blue/50 resize-none font-mono transition-all">${(p.reference_urls || []).join('\n')}</textarea>
+                        </div>
+                        
+                        <button onclick="triggerTweakRedesign('${p.id}')" id="btn-tweak-submit" class="w-full bg-gradient-to-r from-accent-blue to-accent-cyan hover:opacity-90 border border-blue-400/20 text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider font-display transition-all flex items-center justify-center gap-2">
+                            <span>Apply & Re-generate</span>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="pt-8 flex gap-4 border-t border-white/5">
+                    ${hasRedesign ? `
+                        <button onclick="window.open('${targetRedesignUrl}', '_blank')" class="flex-1 bg-white text-black text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-accent-blue hover:text-white transition-all shadow-lg">
+                            Open Redesign
+                        </button>
+                    ` : ''}
+                    <button onclick="markContacted('${p.id}')" class="flex-1 border border-white/10 text-center py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/5 transition-all text-white/70 hover:text-white">
+                        ${status === 'contacted' ? 'Mark Completed' : 'Mark Contacted'}
+                    </button>
+                </div>
             `;
-            
+
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() {
-            document.getElementById('modal').classList.add('hidden');
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
             document.body.style.overflow = 'auto';
         }
 
+        function openAddProspectModal() {
+            document.getElementById('bulk-urls').value = '';
+            document.getElementById('reference-urls').value = '';
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
+
+        function closeAddProspectModal() {
+            document.getElementById('add-modal').classList.add('hidden');
+        }
+
+        async function submitProspects() {
+            const rawUrls = document.getElementById('bulk-urls').value;
+            const rawReferenceUrls = document.getElementById('reference-urls').value;
+            const urls = rawUrls.split('\n').map(u => u.trim()).filter(u => u.length > 0);
+            const reference_urls = rawReferenceUrls.split('\n').map(u => u.trim()).filter(u => u.length > 0);
+
+            if (urls.length === 0) {
+                alert('Please enter at least one URL');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/prospects', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ urls, reference_urls })
+                });
+
+                if (response.ok) {
+                    closeAddProspectModal();
+                    await fetchProspects();
+                } else {
+                    alert('Error adding prospects');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error submitting prospects');
+            }
+        }
+
+        async function triggerRedesign(id) {
+            try {
+                const response = await fetch('/api/prospects/redesign', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, tweak_mode: 'full', tweak_instruction: '' })
+                });
+
+                if (response.ok) {
+                    await fetchProspects();
+                } else {
+                    const err = await response.json();
+                    alert(`Error starting redesign: ${err.error || 'Server error'}`);
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error triggering redesign');
+            }
+        }
+
+        async function cancelRedesign(id) {
+            if (!confirm('Are you sure you want to stop this website crawling process?')) return;
+            
+            try {
+                const response = await fetch('/api/prospects/cancel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+
+                if (response.ok) {
+                    await fetchProspects();
+                } else {
+                    const err = await response.json();
+                    alert(`Error cancelling redesign: ${err.error || 'Server error'}`);
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error cancelling redesign');
+            }
+        }
+
+        async function triggerTweakRedesign(id) {
+            const tweakMode = document.getElementById('tweak-mode').value;
+            const tweakInstruction = document.getElementById('tweak-instruction').value;
+            const referenceUrlsField = document.getElementById('tweak-reference-urls');
+            const referenceUrls = referenceUrlsField ? referenceUrlsField.value.split('\n').map(u => u.trim()).filter(u => u.length > 0) : [];
+            const submitBtn = document.getElementById('btn-tweak-submit');
+
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>Queueing Redesign Task...</span>';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/prospects/redesign', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id,
+                        tweak_mode: tweakMode,
+                        tweak_instruction: tweakInstruction,
+                        reference_urls: referenceUrls
+                    })
+                });
+
+                if (response.ok) {
+                    closeDetailsModal();
+                    await fetchProspects();
+                } else {
+                    const err = await response.json();
+                    alert(`Error starting redesign tweak: ${err.error || 'Server error'}`);
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error triggering redesign tweak');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function markContacted(id) {
+            const p = allProspects.find(p => p.id === id);
+            if (!p) return;
+
+            // Toggle status contacted <-> completed
+            const nextStatus = p.status === 'contacted' ? 'completed' : 'contacted';
+            p.status = nextStatus;
+
+            // Save back to server by sending entire list
+            try {
+                // Let's create an endpoint helper or directly use prospects save if we can,
+                // otherwise in spreadsheet node is usually where it updates.
+                // Wait, we can hit /api/prospects with POST if that updates, but POST is only for adding new.
+                // Let's see if we have an endpoint or if we can make a lightweight save.
+                // Oh! We can just update it in prospects file on the server.
+                // Let's post to prospects list. Wait, server.py doesn't have an explicit /api/prospects/update.
+                // But wait! prospects.json is shared. Can we create a simple POST endpoint on server.py or does the user just want UI toggles?
+                // Wait! Let's check how markContacted worked before or if we can write a quick update route!
+                // Ah, let's create a lightweight route on server.py to update prospect status directly so it persists properly!
+                // Let's check server.py again. It only has /api/prospects (GET/POST for URLs) and /api/prospects/redesign.
+                // We should add a quick endpoint `/api/prospects/update` to server.py to save individual prospect updates!
+                // That is extremely useful and complete! Let's do that right after.
+                const response = await fetch('/api/prospects/update_status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, status: nextStatus })
+                });
+
+                if (response.ok) {
+                    closeDetailsModal();
+                    await fetchProspects();
+                } else {
+                    alert('Error updating status');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error updating status');
+            }
+        }
+
+        async function toggleFavorite(id) {
+            try {
+                const response = await fetch('/api/prospects/toggle_favorite', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+
+                if (response.ok) {
+                    await fetchProspects();
+                } else {
+                    alert('Error toggling favorite');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error toggling favorite');
+            }
+        }
+
+        // Initialize and start polling
         fetchProspects();
+        
+        // Poll every 3 seconds to keep progress updated
+        pollInterval = setInterval(fetchProspects, 3000);
     </script>
 </body>
 </html>

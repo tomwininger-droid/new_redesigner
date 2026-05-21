@@ -1,0 +1,241 @@
+{
+  "references": [
+    {
+      "url": "https://waabi.ai/",
+      "positioning": "Primary reference for scroll-driven atmospheric storytelling, typographic boldness at display scale, and the rhythm of full-viewport media sections alternating with dense editorial copy blocks",
+      "composition": [
+        "Full-viewport hero with layered parallax image stack — extract the principle of stacking multiple images that reveal progressively as user scrolls, not a single static hero",
+        "Content sections alternate between edge-to-edge media moments and constrained-width editorial text columns — creates breathing rhythm between immersion and reading",
+        "Sticky left-rail text with scrolling right-rail media panel — a split composition technique for long-form narrative sections",
+        "Section transitions use generous negative space (150vh scroll distance for a single panel) — unhurried pacing baked into layout math, not just padding",
+        "Grid system anchored to a calc-based fluid column: `width: calc(100vw - padding)` with a max cap — prevents over-stretching on ultra-wide without rigid breakpoints",
+        "Rounded pill/circle motifs appear as floating decorative elements between sections — creates visual punctuation without breaking flow",
+        "Hierarchy of container widths: full-bleed (media) → 85% (wide editorial) → 60% (tight reading column) — three distinct densities used deliberately"
+      ],
+      "typography": [
+        "Display headline rendered at fluid `min(14vw, 15rem)` — scales with viewport, never too small on mobile or too large on desktop",
+        "Line height at 85% for display type — tighter than normal, creates compressed monumental quality",
+        "Tracking at -0.288rem on display, negative tracking tightens at scale to avoid loose letterforms",
+        "Two-font system: display serif (Zagma) at emotional/headline register vs. rounded grotesque (NeueHaas) for UI and body — contrast is about warmth vs. utility, not size alone",
+        "Body text set at 1.6rem / 140% line-height — slightly large for comfortable reading density",
+        "Section intros use an intermediate 'type-z-24 md:type-z-40' scale — bridges display and body without jumping",
+        "Italic weight used for sub-labels and section classifiers, not for decoration — carries semantic weight"
+      ],
+      "color": [
+        "Near-black background (#191818) with cream (#e8e6e3) and light parchment (#f9f6f8) surfaces — dark canvas with warm light accents, not pure black/white",
+        "Single hot accent (#ff2c6b pink) used exclusively for micro-interactions: underline reveal on hover, active state dot — never used in text or backgrounds",
+        "Image overlays use black/20 to black/50 opacity gradients — media never competes with text legibility",
+        "Text on dark: white at full opacity for primary, black/50 for secondary labels — opacity-based hierarchy rather than color-based",
+        "Color temperature is warm-dark: browns and creams rather than cold grays — aligns with automotive leather / premium material references"
+      ],
+      "media": [
+        "Multiple images stacked absolutely, revealed via scroll parallax — motion gives life to still photography",
+        "Images treated as atmospheric windows: large, cropped to composition not subject — sky, road, hands, not faces-front",
+        "Video used for technology demonstration sections only, autoplay/muted/loop — functional media, not decorative loops",
+        "All images use object-cover fill within rounded-corner containers — consistent containment regardless of source aspect ratio",
+        "Image color grading skews slightly desaturated warm — editorial cohesion across different photo sources",
+        "Partner logos rendered as SVG at low opacity on dark backgrounds — credibility signals, not visual clutter"
+      ],
+      "motion_interaction": [
+        "Scroll-driven parallax: images translate vertically at different rates (will-change-transform on absolute positioned layers) — depth without JavaScript-heavy libraries",
+        "Hero text appears character-by-character or word-by-word on load — the `no-js:opacity-100` class reveals the fallback approach",
+        "View transitions API used for page navigation: `view-transition-name: root` with custom in/out animations — page feels like a single continuous document",
+        "Hover on CTA: background color swap with 500ms transition, not instant — deliberate, unhurried interaction feedback",
+        "Menu open/close: clip-path or height animation, links animate in staggered — theatrical reveal on navigation",
+        "Easing functions: `cubic-bezier(.19,1,.22,1)` (ease-snappy) for UI snaps, `cubic-bezier(.25,.1,.25,1)` (ease-in-out-base) for page transitions — two distinct motion personalities"
+      ],
+      "components": [
+        "Fixed pill-shaped header that floats above content — not full-width bar, creates negative space around it",
+        "CTA button: circular pill with flat background fill, no border, no shadow — flat and confident",
+        "Feature triptych: three attributes (Safe/Scalable/Practical) with rotating text reveal, single image behind — tab-like but scroll-triggered",
+        "Insight cards: image top, category tag, date, headline — editorial card format with no shadow, no border, just spacing",
+        "Partner logo marquee: no animation, simple horizontal list on dark band — anti-pattern of carousel marquees avoided",
+        "Careers section: full-bleed image mosaic (4 images in 2x2) beneath a single large headline — photo proof before copy",
+        "Quote/testimonial: large italic display text, source name + role below, partner logo alongside — not a boxed card"
+      ],
+      "responsive_notes": [
+        "Mobile: single column, full-bleed images, display type drops to ~7.2rem from 15rem max",
+        "Tablet: intermediate grid columns introduced, some absolute-positioned decorative elements hidden (md:opacity-0)",
+        "Desktop: multi-column layouts unlock, sticky scroll panels activate, decorative circle elements appear",
+        "The calc-based fluid width system means most sections resize gracefully without explicit breakpoint jumps",
+        "Navigation collapses to hamburger menu with full-screen overlay on mobile — same links, different reveal"
+      ],
+      "do_not_copy": [
+        "Dark (#191818) background — target brand uses warm paper (#f7f3ee), not dark canvas",
+        "Pink accent (#ff2c6b) — is a tech/startup signal, incompatible with yoga studio warmth",
+        "The autonomous vehicle / physical AI content references — extract layout only, not industry metaphors",
+        "The floating circular pill header shape — too tech-product, not editorial luxury",
+        "Sans-serif body typeface (NeueHaas) as primary — target uses Hebrew serif display as primary register",
+        "High-saturation neon accents or any high-energy color moments",
+        "Character-by-character text animation on load — too performative for contemplative brand"
+      ]
+    },
+    {
+      "url": "https://oci.madebybuzzworthy.com/",
+      "positioning": "Secondary reference for grid-system rigor, typographic restraint with uppercase micro-labeling, staircase section transitions, and the discipline of using structural lines (1px rules) as the primary decorative language",
+      "composition": [
+        "12-column grid with explicit gap discipline: `gap-x-15` (desktop), `gap-x-3.5` (mobile) — consistent gutter rhythm across all sections",
+        "Hero places headline at bottom-left of viewport (place-content-end) rather than center — asymmetric, directional, reads left-to-right as invitation not announcement",
+        "Staircase transition between sections: stepped rectangular shapes in alternating colors descend at section boundaries — creates architectural section separation without hard lines",
+        "Header as transparent floating grid element, not a solid bar — the nav columns are each independently bordered with 1px lines",
+        "Vertical 1px rules (bg-white/bg-blue lines at col boundaries) used as structural decoration — zero-weight lines that imply columns without filling them",
+        "Content sections use `min-h-100vh` as minimum, not fixed height — content determines section height, viewport height is a floor not a ceiling",
+        "Two-panel hero: large title occupies ~60% width, tagline occupies ~40% in smaller type below and right — editorial split without explicit dividing element"
+      ],
+      "typography": [
+        "Two-font discipline: PP Neue Montreal (humanist sans) for display and body, GT America Mono for micro-labels and UI metadata — personality contrast between warmth and precision",
+        "Uppercase mono font (fs-10, fs-12) for section labels, categories, and navigation callouts — creates an information tier below body text",
+        "Display headlines at 'fs-120' on mobile (120px), scaling via responsive utilities — unapologetically large, no apology for scale",
+        "Tight line-height (lh-1.2) at display scale, letter-spacing 0 at headline (not negative) — structural but not compressed",
+        "Body text minimal: short paragraphs, no more than 3-4 lines before visual interruption — density is low, breathing room is high",
+        "Section headers announced by uppercase mono label above, then large display headline below — two-step section entry"
+      ],
+      "color": [
+        "Deep navy (#0d1355 'blue') as primary brand color on white (#mercury/E8E6E0) backgrounds — strong contrast, professional authority",
+        "Mercury (#E8E6E0 / warm off-white) as surface color — not pure white, has parchment quality similar to target brand's warm paper direction",
+        "White text on deep navy sections — inverted blocks used for section emphasis, not the whole page",
+        "Color used architecturally: entire sections flip between mercury/white and navy — macro color rhythm, not micro-accent logic",
+        "No photographic color palette manipulation — images are documentary/editorial, not stylized",
+        "1px rules in the section's text color — structural lines carry the accent color without filling surfaces"
+      ],
+      "media": [
+        "Hero background image dithered/pixelated for atmosphere, not sharp clarity — medium is impressionistic, not documentary",
+        "Images cropped to portrait 3:2 ratio in service grids — consistent framing across varied subject matter",
+        "Photography is architectural/environmental: buildings, details, people in context — no studio shots or stock poses",
+        "Images appear inside grid cells, not full-bleed behind text — contained rather than atmospheric in body sections",
+        "Dither canvas effect on hero: JavaScript converts image to dithered pixel grid — creates texture that feels designed, not filtered"
+      ],
+      "motion_interaction": [
+        "Staircase section reveal: stepped shapes animate from bottom on scroll entry — `js-stairs` elements track scroll position",
+        "Navigation links animate in from overflow:hidden containers — clip reveal on menu open",
+        "Vertical lines grow from 0 to full height on load — `js-home-intro-line` elements expand with CSS transition",
+        "Hover on nav links: bullet dot scales from 0 with cubic-bezier — micro-feedback on hover",
+        "Smooth scroll with lenis-prevent on specific containers — prevents scroll-jacking except where intentional",
+        "Menu secondary links stagger-animate — not all at once, sequential entry with delay"
+      ],
+      "components": [
+        "Navigation: transparent fixed header with columns defined by 1px vertical borders, not background fills — structural grid nav",
+        "Menu CTA: square icon button (pen icon) in brand color at nav edge — not text CTA, icon only with aria-label",
+        "Full-screen menu overlay: large display links stacked vertically, secondary links and contact in smaller type below a horizontal rule",
+        "Newsletter in footer of menu overlay — form is borderless except bottom edge, no background — structural form",
+        "Section intro pattern: small uppercase label → large display headline → short paragraph → link with arrow — 4-element section opening",
+        "Services/project grid: portrait cards with image, category tag in mono, headline — no hover cards, static information density",
+        "Staircase divider component: multiple rectangles at column widths, stepped heights — reusable between-section element"
+      ],
+      "responsive_notes": [
+        "Mobile: 2-column grid reduces to single column, nav becomes hamburger with same full-screen overlay",
+        "Desktop (lg): 12-column grid activates, nav shows all links inline with column separators",
+        "Hero title: single span on mobile, split into grid-area title1/title2 on desktop for positioned layout",
+        "Staircase widths calculated as fractions of 100% + gutter offset — responsive by formula not breakpoint",
+        "Menu overlay: full-screen on all sizes, but layout shifts from stacked to flex-row at lg"
+      ],
+      "do_not_copy": [
+        "Deep navy (#0d1355) brand color — wrong temperature for yoga, too corporate/authoritative",
+        "GT America Mono for labels — works for building codes, feels technical for yoga studio",
+        "Dither image effect on hero — pixelation aesthetic is digital/brutalist, wrong for contemplative brand",
+        "The staircase section dividers — architectural metaphor doesn't translate to yoga context",
+        "Transparent grid-column navigation structure — too complex and corporate for single-page yoga studio",
+        "Square icon-only CTA button — needs text CTA for Hebrew-language clarity",
+        "The overall civic/governmental visual authority — extract structural discipline, not the institutional tone"
+      ]
+    }
+  ],
+  "synthesized_taste_model": {
+    "design_thesis": "An unhurried editorial page that uses scroll-driven atmospheric immersion (from Waabi) and structural grid discipline with section rhythm (from OCI) to transform a philosophy-rich yoga practice into a warm-paper contemplative experience where every visual decision mirrors the stillness the practice itself cultivates.",
+    "layout_grammar": [
+      "Full-viewport hero: the GIF plays as a living background behind a warm-paper overlay at 60-70% opacity — the practice is the first thing felt, not described",
+      "Three container widths: full-bleed (media sections) → max-w-[85vw] centered (editorial narrative) → max-w-[65ch] (reading column) — use all three, never just one",
+      "RTL-first grid: all flexbox and grid directions default to RTL; never use LTR-flipped layout as base",
+      "Section rhythm follows emotional arc: full-bleed atmospheric moment → constrained text editorial → media proof → text → full-bleed CTA — alternating immersion and reading",
+      "Generous vertical spacing: minimum 120px between sections, 200px on desktop — the space is part of the content, not wasted margin",
+      "Use 1px horizontal rules (in accent color) as section openers, not section closers — the line introduces, doesn't summarize",
+      "Philosophy/quote sections: text only, no image, centered column, italic display serif — the words are the medium",
+      "Services presented as a clean vertical list with subtle left-border accent, not a card grid — list hierarchy over visual clutter",
+      "Studio location section: paired images in a horizontal diptych with a short text column — proof before description",
+      "Sticky header: minimal wordmark only, transparent until scroll triggers subtle paper-tone background — never blocks content"
+    ],
+    "type_system": [
+      "Display: Noto Serif Hebrew, italic, weight 300-400, at fluid clamp(3.5rem, 8vw, 9rem) — philosophical declarations, not marketing headlines",
+      "Section headline: Noto Serif Hebrew, regular/400, clamp(2rem, 4vw, 4.5rem) — smaller than display, still carries authority",
+      "Body: Heebo, weight 300-400, 1.125rem / 1.875rem line-height (1.667 ratio) — open, unhurried, Hebrew-optimized spacing",
+      "Micro-labels: Heebo, weight 500, 0.75rem, letter-spacing 0.15em, uppercase — section classifiers and category tags only",
+      "Hebrew italic serif for the Patanjali quote at hero scale — the language is the design asset, not decoration",
+      "Hierarchy enforced by weight AND size AND style: display=italic+large, headline=regular+medium, body=light+small, label=medium+tiny+uppercase",
+      "No browser-default heading sizes — all headings reset and explicitly sized via design tokens",
+      "Line-height tightens at display scale (1.1-1.2) and relaxes at body scale (1.6-1.7) — standard editorial typography rule",
+      "Sanskrit/English terms (Asana, Pranayama, Vipassana) styled in italic Noto Serif Hebrew inline — semantic typographic differentiation",
+      "CTA button text: Heebo 500, 1rem, not uppercase, not small — approachable, not commanding"
+    ],
+    "palette_logic": [
+      "Background (#f7f3ee warm paper) is the dominant surface — 80%+ of page area uses this tone",
+      "Surface (#ede8e1) used for inset sections, cards, or panels that need gentle separation from background",
+      "Text primary (#1c1a17) never pure black — warmth must survive into text color",
+      "Text secondary (#5a5046) for body text, captions, and secondary labels — warm mid-tone, high enough contrast on paper",
+      "Accent (#7a6e5f) used for: 1px rules, CTA button background, active states, icon fills — one color doing all accent work",
+      "Accent hover (#4a3f30) on interactive elements only — darkens on hover, no color shift",
+      "No white (#ffffff) used anywhere — always warm paper or surface, never clinical white",
+      "Media overlays: warm-paper color at 40-60% opacity over the GIF/images — not black overlay, the warmth must blend",
+      "Section inversions: one section (the closing CTA) may use text_primary (#1c1a17) as background with paper text — single inversion for emphasis",
+      "Never introduce a second accent color — the entire palette is monochromatic warm neutrals with one accent"
+    ],
+    "motion_system": [
+      "Scroll-driven opacity: sections fade in from opacity 0 as they enter viewport — IntersectionObserver with 0.15 threshold",
+      "Translate-up on entry: elements translate from translateY(24px) to translateY(0) on scroll reveal — subtle lift, not dramatic fly-in",
+      "Duration: 600ms for section reveals, 300ms for hover states, 800ms for hero elements — unhurried timings",
+      "Easing: cubic-bezier(0.25, 0.1, 0.25, 1) for reveals, cubic-bezier(0.4, 0, 0.2, 1) for hover — no bounce, no elastic",
+      "The GIF hero plays on load at reduced opacity — no play/pause control needed, it is ambient not interactive",
+      "Stagger delay on list items: 80ms between each item reveal — sequential not simultaneous",
+      "No parallax on mobile — reserve scroll-linked transforms for desktop only (prefers-reduced-motion respected)",
+      "Header background: transitions from transparent to rgba(247,243,238,0.92) on scroll past 80px — smooth not instant",
+      "No loading animations or skeleton screens — content loads or it doesn't, no performance theater",
+      "prefers-reduced-motion: all transforms disabled, transitions reduced to 1ms — complete accessibility compliance"
+    ],
+    "interaction_model": [
+      "CTA button: background-color transition on hover (accent → accent_hover), no scale, no shadow — restrained confidence",
+      "Navigation links: underline grows from 0 width to full on hover using scaleX transform — left-to-right in RTL context means right-to-left grow",
+      "Image hover in studio/proof sections: subtle scale(1.02) on the image within overflow:hidden container — reveals depth without drama",
+      "Phone/email links: color transition to accent on hover, no underline on default state",
+      "Scroll-linked header: watches scroll position, applies backdrop-filter: blur(8px) + warm background on scroll — functional, not decorative",
+      "The single CTA button appears 3 times in the page (hero, services section, closing CTA) — repetition is intentional, not redundancy",
+      "No hover effects on the GIF hero — the motion is the interaction, no additional layer needed",
+      "Focus states: 2px solid accent (#7a6e5f) offset 2px — visible and warm, not default browser blue",
+      "Touch targets: minimum 44px height on all interactive elements — mobile-first despite RTL complexity"
+    ],
+    "section_recomposition": [
+      "HERO: Full-viewport section. GIF as absolute positioned background (object-cover), warm-paper overlay div at opacity 0.65, hero text centered in column — quote in italic display serif, attribution in small Heebo, CTA button below. The GIF provides motion, the overlay provides warmth, the text provides meaning.",
+      "PHILOSOPHY (מה זו יוגה): Two-column layout on desktop — left column: constrained text with the four pillars (Asana, Pranayama, etc.) as a styled vertical list with accent left-border; right column: the turtle image in a rounded-corner container with paper overlay. Mobile: stacked, image first.",
+      "LINEAGE (אז איזו יוגה): Full editorial text section — wide centered column, no image beside text. The three lineage sources (Vijnana/Shado/Vipassana) displayed as large italic serif terms with small body description beneath each. The Vijnana logo appears as a small, low-opacity watermark rather than inline image.",
+      "SERVICES (מחפשים קורס יוגה): Two-part section — top: the two studio photos as a horizontal diptych (each 50% width, slight gap, rounded corners); below: the eight service types as two columns of four, each with a small decorative dash prefix. No icons, no cards, just clean list typography.",
+      "STUDIO (הסטודיו שלנו): Split section — left 60%: repeated studio image as atmospheric background with paper overlay; right 40%: the three locations listed with micro-label hierarchy, plus the amenities (parking, wood floor) as supporting detail. Map could be added as a simple inline iframe.",
+      "CLOSING CTA (להתראות ביוגה): Inverted section — dark background (#1c1a17), warm paper text. Large centered display serif headline, short body paragraph, single prominent CTA button in accent color. Bottom of page, full-width. Footer below with minimal contact info."
+    ],
+    "quality_bar": [
+      "Every section must pass the 'retreat brochure' test — would this look at home in a premium wellness magazine printed on uncoated paper?",
+      "Hebrew text must never feel like translated LTR — all text-align, padding, icon positions, list markers must honor RTL flow natively",
+      "The Patanjali quote in the hero must be the most visually commanding element on the entire page — if anything competes with it, redesign that thing",
+      "No section may contain more than two media assets without explicit compositional justification — less is more, always",
+      "CTA button must have sufficient contrast (WCAG AA minimum) against all backgrounds it appears on — test each of the three placements",
+      "On mobile, the hierarchy must be immediately legible without horizontal scrolling — RTL mobile layout is a first-class concern",
+      "Minimum 8px between any two text elements, minimum 32px between a text block and an image — breathing room is non-negotiable",
+      "The GIF hero must not cause layout shift on load — reserve its dimensions with CSS aspect-ratio before the media loads",
+      "All hover states must be perceptible within 150ms of cursor contact — delayed hover feedback destroys confidence",
+      "Font loading must use font-display: swap with a system Hebrew fallback that doesn't cause FOUT layout shift — Heebo and Noto Serif Hebrew both need defined fallback metrics"
+    ],
+    "avoid": [
+      "Any green (#4a7c59, #8ab89a from current palette) — the redesign palette is warm neutrals, not yoga-stereotype green",
+      "Lotus flower, mandala, or generic yoga pose illustrations — the brand is philosophical and earned, not iconographic",
+      "Card components with drop shadows or borders for the services list — this is not a SaaS pricing page",
+      "WordPress-style inline images floating within paragraphs — all media is in designated layout slots",
+      "Full-width text areas without max-width constraints — reading lines should never exceed 75 characters",
+      "Multiple font weights/sizes in the same paragraph without semantic hierarchy — typography must mean something",
+      "Any blue, purple, or cool-toned accent — the palette is exclusively warm",
+      "Stock-photo quality imagery — only the studio's actual photos and the real GIF, no placeholders that look polished but false",
+      "Animated gradient backgrounds, glassmorphism, or frosted-glass effects — these are tech/fintech design signals",
+      "The pink accent (#ff2c6b) from Waabi — brilliant for AI trucking, catastrophic for contemplative yoga",
+      "Cloning Waabi's dark canvas — extract the scroll-depth and typographic scale, not the dark-mode aesthetic",
+      "Copying OCI's navy authority — extract the structural grid discipline and section rhythm, not the civic institutional tone",
+      "Auto-playing music or ambient sound — the page must be silent, the GIF provides all the motion needed",
+      "Countdown timers, urgency copy, or scarcity-based CTAs — antithetical to the unhurried brand personality"
+    ]
+  }
+}

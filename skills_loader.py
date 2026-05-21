@@ -30,12 +30,22 @@ def load_github_skills():
             except Exception as e:
                 print(f"⚠️  Could not download {filename}: {e}")
 
-    # 2. Load ALL skills from the directory
+    # 2. Load ALL skills from the directory (recursively)
     skills_content = []
-    for filepath in glob.glob(os.path.join(skills_dir, "*.md")):
-        with open(filepath, "r", encoding="utf-8") as f:
+    import pathlib
+    for path in pathlib.Path(skills_dir).rglob("*"):
+        if not path.is_file() or path.suffix.lower() != ".md":
+            continue
+        # Skip hidden files and the git folder
+        if ".git" in str(path) or path.name.startswith("."):
+            continue
+            
+        with open(path, "r", encoding="utf-8") as f:
             content = f.read()
-            skills_content.append(content)
-            print(f"📖 Loaded skill: {os.path.basename(filepath)}")
+            # Add a header for the LLM to know which skill this is
+            skill_rel = str(path.relative_to(skills_dir)).replace("\\", "/")
+            skill_header = f"\n\n--- SKILL: {skill_rel} ---\n"
+            skills_content.append(skill_header + content)
+            print(f"📖 Loaded skill: {skill_rel}")
                 
     return skills_content

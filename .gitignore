@@ -3,4 +3,14 @@
 __pycache__/
 *.pyc
 scratch/
+.tmp/
+credentials.json
+token.json
 node_modules/
+.vercel
+
+# Generated redesign page outputs stay local.
+*_????.html
+*redesign*.html
+!internal_agency.html
+!base_template.html

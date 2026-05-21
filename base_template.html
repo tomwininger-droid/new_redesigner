@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FONT_LINK_PLACEHOLDER -->
+{{FONT_LINK}}
+
+<!-- Libraries: Tailwind CSS, GSAP, ScrollTrigger, Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['var(--font-display)', 'serif'],
+          body: ['var(--font-body)', 'sans-serif'],
+          accent: ['var(--font-accent)', 'serif'],
+        },
+        letterSpacing: {
+          superwide: '0.4em',
+          ultra: '0.6em',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* ============ DYNAMIC STYLE TOKENS ============ */
+  {{CSS_VARIABLES}}
+
+  /* ============ BASE & RESET ============ */
+  *{ box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.6;
+    text-align: right;
+  }
+
+
+
+  ::selection {
+    background: var(--accent);
+    color: var(--cream);
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-2);
+  }
+
+  /* Custom Magnetic Cursor */
+  .custom-cursor {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1000;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+  }
+  .custom-cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 999;
+    transition: transform 0.1s ease-out, border-color 0.3s;
+  }
+
+  /* Custom Cursor Hover States */
+  .cursor-hover .custom-cursor {
+    width: 24px; height: 24px;
+    background: rgba(var(--accent-rgb), 0.15);
+    backdrop-filter: blur(4px);
+  }
+  .cursor-hover .custom-cursor-ring {
+    transform: translate(-50%, -50%) scale(1.5);
+    border-color: var(--accent-2);
+  }
+
+  /* Dynamic Right-Edge Progress Bar */
+  .scroll-progress-container {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    z-index: 998;
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .scroll-progress-bar {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    transition: height 0.1s ease-out;
+  }
+
+  /* ============ DYNAMIC FAIL-SAFE SCRIPT ============ */
+  /* Prevents permanently hidden elements due to GSAP opacity or loading errors */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .motion-fade,
+  .motion-split > *,
+  .motion-scale {
+    opacity: 0;
+    transform: translateY(34px);
+    will-change: transform, opacity;
+  }
+
+  .motion-scale {
+    transform: translateY(24px) scale(.96);
+  }
+
+  .motion-parallax,
+  .scroll-scrub,
+  .motion-track {
+    will-change: transform;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1);
+    will-change: transform;
+  }
+
+  .magnetic {
+    display: inline-flex;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .001ms !important;
+    }
+    .reveal,
+    .motion-fade,
+    .motion-split > *,
+    .motion-scale {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ============ CUSTOM BRAND STYLE RULES ============ */
+  {{CUSTOM_CSS}}
+</style>
+
+<script>
+  // Fail-Safe Script
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.querySelectorAll('[style*="opacity: 0"], .opacity-0, .reveal, .motion-fade, .motion-scale, .motion-split > *, [style*="visibility: hidden"]').forEach(el => {
+        el.style.opacity = '1';
+        el.style.visibility = 'visible';
+        el.style.transform = 'none';
+        el.classList.add('active');
+        el.classList.remove('opacity-0');
+      });
+      console.log('🔮 Fail-safe trigger: All elements made visible.');
+    }, 2800);
+  });
+</script>
+</head>
+
+<body>
+  <!-- Magnetic Cursor Elements -->
+  <div class="custom-cursor hidden md:block" id="cursor"></div>
+  <div class="custom-cursor-ring hidden md:block" id="cursor-ring"></div>
+
+  <!-- Left-Edge Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Dynamic Section Wrapper -->
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+      
+      <!-- DYNAMIC_SECTIONS_GO_HERE -->
+      
+    </div>
+  </main>
+
+  <!-- ============ SCRIPTS ============ */ -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Magnetic Cursor Mechanics
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+
+    if (!prefersReducedMotion && cursor && ring) {
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        
+        // Smooth delayed lag follow for the outer ring
+        gsap.to(ring, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.15,
+          ease: 'power2.out'
+        });
+      });
+    }
+
+    // Magnetize Hover over Buttons, Anchors, and Cards
+    const interactiveElements = document.querySelectorAll('a, button, .class-card, .class-card-v3, .interactive-box, .cursor-interactive, .magnetic, .tilt-card');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        document.body.classList.add('cursor-hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        document.body.classList.remove('cursor-hover');
+      });
+    });
+
+    // 2. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progressBar').style.height = scrolled + '%';
+    });
+
+    // 3. GSAP Universal Animations & Dynamic Trigger Setup
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (prefersReducedMotion) {
+      document.querySelectorAll('.reveal, .motion-fade, .motion-scale, .motion-split > *').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+        el.classList.add('active');
+      });
+      ScrollTrigger.killAll();
+    } else {
+
+    // Dynamic Header solid transition on scroll
+    const header = document.querySelector('nav.top');
+    if (header) {
+      ScrollTrigger.create({
+        start: 'top -50px',
+        onEnter: () => header.classList.add('scrolled'),
+        onLeaveBack: () => header.classList.remove('scrolled')
+      });
+    }
+
+    // Scroll reveal triggers for all components with class "reveal" or "motion-fade"
+    const revealElements = document.querySelectorAll('.reveal, .motion-fade');
+    revealElements.forEach(el => {
+      // If GSAP runs successfully, hook the scroll triggers
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        onComplete: () => el.classList.add('active')
+      });
+    });
+
+    // Staggered reveal for grouped content
+    document.querySelectorAll('.motion-split').forEach(group => {
+      const children = Array.from(group.children).filter(child => !child.classList.contains('sr-only'));
+      if (!children.length) return;
+      gsap.to(children, {
+        scrollTrigger: {
+          trigger: group,
+          start: 'top 82%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        duration: .9,
+        ease: 'power3.out',
+        stagger: parseFloat(group.getAttribute('data-stagger') || '0.08')
+      });
+    });
+
+    // Scale reveal for images, feature panels, and proof cards
+    document.querySelectorAll('.motion-scale').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 84%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 1,
+        ease: 'power3.out'
+      });
+    });
+
+    // 4. Parallax Background trigger utility
+    const parallaxElements = document.querySelectorAll('.parallax-bg, .motion-parallax');
+    parallaxElements.forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        },
+        yPercent: -15,
+        ease: 'none'
+      });
+    });
+
+    // 4b. Subtle scrubbed motion for editorial elements
+    document.querySelectorAll('.scroll-scrub').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: .6
+        },
+        y: parseFloat(el.getAttribute('data-scrub-y') || '-48'),
+        scale: parseFloat(el.getAttribute('data-scrub-scale') || '1'),
+        ease: 'none'
+      });
+    });
+
+    // 4c. Horizontal scroll track for galleries/process strips
+    document.querySelectorAll('.motion-track').forEach(track => {
+      const distance = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (!distance) return;
+      const direction = document.documentElement.dir === 'rtl' ? 1 : -1;
+      gsap.to(track, {
+        x: direction * distance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: track,
+          start: 'top 80%',
+          end: () => `+=${Math.min(distance * 1.4, 1400)}`,
+          scrub: true
+        }
+      });
+    });
+
+    // 4d. Pinned storytelling sections
+    document.querySelectorAll('.motion-pin').forEach(section => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${Math.min(Math.max(section.offsetHeight * .7, 420), 900)}`,
+        pin: true,
+        pinSpacing: true
+      });
+    });
+
+    // 5. Stat Counter Number Animation
+    const counterElements = document.querySelectorAll('.stat-counter');
+    counterElements.forEach(el => {
+      const targetValue = parseInt(el.getAttribute('data-target') || '0', 10);
+      if (targetValue > 0) {
+        gsap.to(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+          innerText: targetValue,
+          duration: 2,
+          snap: { innerText: 1 },
+          ease: 'power1.out',
+          onUpdate: function() {
+            // Re-append formatting if original had a '+' sign
+            if (el.getAttribute('data-plus') === 'true') {
+              el.innerHTML = el.innerText + '<em>+</em>';
+            }
+          }
+        });
+      }
+    });
+
+    // 6. Pointer-based premium interactions
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - .5;
+        const py = (e.clientY - rect.top) / rect.height - .5;
+        gsap.to(card, {
+          rotateY: px * 7,
+          rotateX: py * -7,
+          y: -3,
+          duration: .35,
+          ease: 'power2.out'
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: .45, ease: 'power3.out' });
+      });
+    });
+
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * .18;
+        const y = (e.clientY - rect.top - rect.height / 2) * .18;
+        gsap.to(el, { x, y, duration: .3, ease: 'power3.out' });
+      });
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, { x: 0, y: 0, duration: .45, ease: 'elastic.out(1, .45)' });
+      });
+    });
+
+    }
+  </script>
+  
+  <!-- Optional Visual Editor Bridge -->
+  <script src="/visual_editor.js?v=2"></script>
+</body>
+</html>

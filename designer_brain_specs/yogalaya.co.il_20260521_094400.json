@@ -1,0 +1,135 @@
+{
+  "references": [
+    {
+      "url": "https://waabi.ai/",
+      "positioning": "Inspires the use of immersive, full-bleed hero sections with dynamic media and layered parallax experiences to create a sense of innovation and high-tech dynamism.",
+      "composition": [
+        "Full-screen hero with video backgrounds",
+        "Layered, parallax-scrolling sections",
+        "Grid-based layout integrating large background images with overlayed text"
+      ],
+      "typography": [
+        "Bold headline display paired with clear body text",
+        "Responsive type scaling with a strong hierarchy",
+        "Contrast between large, impactful titles and smaller subheads"
+      ],
+      "color": [
+        "High contrast between dark backgrounds and light text",
+        "Accent colors used to draw attention on CTAs",
+        "A palette that emphasizes modernity through a mix of saturated and neutral tones"
+      ],
+      "media": [
+        "High-resolution, cinematic imagery and videos",
+        "Parallax treatment of images to create depth",
+        "Dynamic media that transitions with scroll interactions"
+      ],
+      "motion_interaction": [
+        "Smooth scroll-triggered animations",
+        "Subtle hover states and transitions",
+        "Parallax animation that reinforces depth and movement"
+      ],
+      "components": [
+        "Responsive navigation menu with a hamburger option",
+        "Media cards showcasing imagery and video",
+        "Clear CTA buttons integrated into hero and content grids"
+      ],
+      "responsive_notes": [
+        "Layouts adapt fluidly from desktop to mobile with grid reflow",
+        "Hero media scales appropriately and retains emphasis on strong visuals",
+        "Navigation condenses into a touch-friendly format on smaller screens"
+      ],
+      "do_not_copy": [
+        "The specific automotive and autonomous trucking narrative",
+        "Exact imagery and video content",
+        "Overly busy and dense layouts that compromise calmness"
+      ]
+    },
+    {
+      "url": "https://oci.madebybuzzworthy.com/",
+      "positioning": "Serves as an example of a grid-based, corporate structure with clear separation of navigation, content, and calls-to-action that emphasizes clarity and professionalism.",
+      "composition": [
+        "Robust grid system with clearly defined columns and rows",
+        "Use of ample whitespace to delineate sections",
+        "Modular structure that separates header, content, and footer clearly"
+      ],
+      "typography": [
+        "Clean sans-serif fonts with a strong, multi-level hierarchy",
+        "Consistent use of font weights to distinguish headings from body text",
+        "Precise spacing and rhythm to avoid visual clutter"
+      ],
+      "color": [
+        "A more muted, corporate palette with restrained accent use",
+        "Blue and neutral tones offering a professional and trustworthy feel",
+        "Balanced contrast ensuring readability and clarity"
+      ],
+      "media": [
+        "High-quality background imagery that supports the corporate narrative",
+        "Selective use of photography to illustrate service quality",
+        "Images are treated as full-width banners or background decoration"
+      ],
+      "motion_interaction": [
+        "Minimal motion with simple fade-ins and basic hover effects",
+        "Transitions that emphasize functionality rather than flair",
+        "Limited dynamic animations to keep the focus on content clarity"
+      ],
+      "components": [
+        "Standard header navigation with dropdowns",
+        "Content cards and forms for interaction",
+        "Structured CTAs and contact modules integrated within the grid layout"
+      ],
+      "responsive_notes": [
+        "Navigation adjusts to a simplified, mobile-friendly menu",
+        "Content reflows into single-column layouts on smaller screens",
+        "Maintains consistent spacing and legibility across devices"
+      ],
+      "do_not_copy": [
+        "The ‘Not Found’ or error-specific content and placeholder texts",
+        "Hardcoded corporate imagery that does not align with the yoga studio’s ethos",
+        "Overly rigid grid structures that inhibit a warm, organic layout"
+      ]
+    }
+  ],
+  "synthesized_taste_model": {
+    "design_thesis": "A serene, mindful digital experience that blends traditional warmth with contemporary clarity to invite users into a journey of inner balance.",
+    "layout_grammar": [
+      "Emphasize spacious grids with generous whitespace",
+      "Segment content into clear, digestible sections (hero, about, courses, location)",
+      "Maintain visual balance through symmetrical or intentionally asymmetrical layouts that feel calm"
+    ],
+    "type_system": [
+      "Utilize a display serif (Noto Serif Hebrew) for headings to evoke tradition and elegance",
+      "Pair with a clean sans-serif (Assistant) for body copy ensuring legibility",
+      "Establish a clear hierarchy with scale, weight, and line spacing tuned for readability in Hebrew RTL"
+    ],
+    "palette_logic": [
+      "Adopt an elevated, light background (e.g., #f9f9f9) with crisp white surfaces",
+      "Apply a warm accent color (#a67c52) to evoke a sense of calm and luxury",
+      "Ensure high contrast for text (e.g., #333333 primary, #666666 secondary) to support readability while preserving a gentle mood"
+    ],
+    "motion_system": [
+      "Incorporate subtle fade and scroll-triggered transitions",
+      "Ensure animations are smooth and slow to reinforce relaxation",
+      "Minimize aggressive motion; favor calm, deliberate transitions"
+    ],
+    "interaction_model": [
+      "Design interactive elements with gentle hover and focus states",
+      "Employ clear, inviting CTAs that encourage further engagement without overwhelming",
+      "Favor micro-interactions that provide feedback in a friendly, low-key manner"
+    ],
+    "section_recomposition": [
+      "Reassemble content sections to follow a narrative journey: a welcoming hero, informational about section, course offerings, and a clear contact/location section",
+      "Adapt reference layouts to emphasize calm spacing and methodical progression of content",
+      "Incorporate media (images or gentle video backgrounds) that resonate with yoga, mindfulness, and local cultural touchpoints"
+    ],
+    "quality_bar": [
+      "High visual harmony with consistent spacing, balanced composition, and clear hierarchy",
+      "Attention to accessibility with contrast and legible typography",
+      "A refined aesthetic that reflects professionalism, warmth, and dedication to inner balance"
+    ],
+    "avoid": [
+      "Avoid copying the high-tech, aggressive visual cues from the automotive reference",
+      "Steer clear of overly dense and cluttered layouts that compromise the sense of space and calm",
+      "Refrain from using imagery or designs that do not align with the spiritual and meditative ethos of the yoga studio"
+    ]
+  }
+}

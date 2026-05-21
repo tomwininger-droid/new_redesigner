@@ -4,11 +4,16 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
 
 load_dotenv()
-model = ChatAnthropic(model="claude-sonnet-4-5-20250929")
+try:
+    model = ChatAnthropic(model="claude-3-5-sonnet-20240620", max_tokens=100)
+    print(model.invoke([HumanMessage(content="Hello")]))
+    print("SUCCESS 20240620")
+except Exception as e:
+    print("ERROR 20240620:", e)
 
 try:
-    print("Testing Anthropic API...")
-    response = model.invoke([HumanMessage(content="Say 'Hello World'")])
-    print(f"Response: {response.content}")
+    model2 = ChatAnthropic(model="claude-3-sonnet-20240229", max_tokens=100)
+    print(model2.invoke([HumanMessage(content="Hello")]))
+    print("SUCCESS 20240229")
 except Exception as e:
-    print(f"Error: {e}")
+    print("ERROR 20240229:", e)
